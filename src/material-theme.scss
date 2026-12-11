@@ -97,6 +97,24 @@ html {
     )
   );
 
+  // interruptor: bolinha branca sobre o verde (o on-primary azul-marinho deixaria a bolinha escura)
+  @include mat.slide-toggle-overrides(
+    (
+      selected-handle-color: #ffffff,
+      selected-hover-handle-color: #ffffff,
+      selected-focus-handle-color: #ffffff,
+      selected-pressed-handle-color: #ffffff,
+      selected-icon-color: var(--color-accent-strong),
+    )
+  );
+
+  // dialogos com cantos maiores
+  @include mat.dialog-overrides(
+    (
+      container-shape: var(--radius-lg),
+    )
+  );
+
   @include mat.select-overrides(
     (
       trigger-text-size: 14px,

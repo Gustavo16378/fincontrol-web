@@ -13,10 +13,8 @@
 .dados dt {
     margin-bottom: 0.15rem;
     color: var(--color-text-secondary);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
 }
 
 .dados dd {

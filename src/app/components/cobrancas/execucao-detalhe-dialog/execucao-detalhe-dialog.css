@@ -20,10 +20,8 @@
 
 .totais dt {
     color: var(--color-text-secondary);
-    font-size: 0.7rem;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    font-size: 0.75rem;
+    font-weight: 500;
 }
 
 .totais dd {
