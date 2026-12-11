@@ -1,0 +1,125 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Recorrências</h1>
+            <p class="page-subtitle">Lançamentos que se repetem todo mês, como salário, aluguel e internet</p>
+        </div>
+        @if (estado() === 'pronto') {
+            <div class="acoes-topo">
+                <button matButton="outlined" type="button" (click)="gerarPendentes()" [disabled]="gerando()"
+                    matTooltip="Cria agora os lançamentos que já venceram (o sistema também faz isso toda madrugada)">
+                    @if (gerando()) {
+                        <mat-progress-spinner mode="indeterminate" diameter="18" aria-label="Gerando" />
+                    } @else {
+                        <mat-icon>bolt</mat-icon>
+                    }
+                    Gerar lançamentos pendentes
+                </button>
+                <a matButton="filled" routerLink="/recorrencias/new">
+                    <mat-icon>add</mat-icon>
+                    Nova recorrência
+                </a>
+            </div>
+        }
+    </header>
+
+    @switch (estado()) {
+        @case ('carregando') {
+            <div class="carregando-tela"><mat-progress-spinner mode="indeterminate" diameter="36" aria-label="Carregando recorrências" /></div>
+        }
+        @case ('bloqueado') {
+            <app-bloqueio-plano modulo="recorrencias" icone="event_repeat" titulo="Recorrências automáticas"
+                descricao="Cadastre uma vez o salário, o aluguel e as contas fixas: o FinControl lança tudo sozinho no dia certo, todo mês."
+                [planoAtual]="plano()" />
+        }
+        @case ('erro') {
+            <div class="callout callout-erro" role="alert">
+                <mat-icon aria-hidden="true">error</mat-icon>
+                <span>Não foi possível carregar as recorrências.</span>
+                <button matButton type="button" class="tentar" (click)="carregar()">Tentar de novo</button>
+            </div>
+        }
+        @default {
+            <div class="data-card">
+                <div class="table-scroll">
+                    <table mat-table [dataSource]="itens()">
+                        <ng-container matColumnDef="descricao">
+                            <th mat-header-cell *matHeaderCellDef class="col-principal">Descrição</th>
+                            <td mat-cell *matCellDef="let r" class="col-principal">
+                                <span class="descricao">
+                                    <mat-icon class="icone-tipo" [class.texto-receita]="r.tipo.id === 1" [class.texto-despesa]="r.tipo.id === 2" aria-hidden="true">event_repeat</mat-icon>
+                                    <span>
+                                        <strong>{{ r.descricao }}</strong>
+                                        <span class="secundario linha2">{{ r.escopo?.nome }} · desde {{ r.dataInicio | date }}@if (r.dataFim) { até {{ r.dataFim | date }} }</span>
+                                    </span>
+                                </span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="valor">
+                            <th mat-header-cell *matHeaderCellDef class="col-num">Valor</th>
+                            <td mat-cell *matCellDef="let r" class="col-num" [class.valor-receita]="r.tipo.id === 1" [class.valor-despesa]="r.tipo.id === 2">
+                                {{ r.tipo.id === 2 ? '−' : '+' }} {{ r.valor | currency: 'BRL' }}
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="categoria">
+                            <th mat-header-cell *matHeaderCellDef>Categoria</th>
+                            <td mat-cell *matCellDef="let r">
+                                <span class="cor"><span class="cor-ponto" [style.background]="r.categoria?.cor"></span>{{ r.categoria?.nome }}</span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="dia">
+                            <th mat-header-cell *matHeaderCellDef>Todo dia</th>
+                            <td mat-cell *matCellDef="let r"><span class="dia num">{{ r.diaDoMes }}</span></td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="proxima">
+                            <th mat-header-cell *matHeaderCellDef>Próximo lançamento</th>
+                            <td mat-cell *matCellDef="let r" class="num">
+                                @if (r.proximaData) { {{ r.proximaData | date }} } @else { <span class="secundario">—</span> }
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="situacao">
+                            <th mat-header-cell *matHeaderCellDef>Situação</th>
+                            <td mat-cell *matCellDef="let r">
+                                <span class="tag" [class.tag-ok]="r.ativa">{{ r.ativa ? 'Ativa' : 'Pausada' }}</span>
+                            </td>
+                        </ng-container>
+
+                        <ng-container matColumnDef="acao">
+                            <th mat-header-cell *matHeaderCellDef>Ações</th>
+                            <td mat-cell *matCellDef="let r">
+                                <a mat-icon-button class="icone-acao" [routerLink]="['/recorrencias/edit', r.id]" aria-label="Editar recorrência">
+                                    <mat-icon>edit</mat-icon>
+                                </a>
+                                <button mat-icon-button type="button" class="icone-acao perigo" (click)="excluir(r)" aria-label="Excluir recorrência">
+                                    <mat-icon>delete</mat-icon>
+                                </button>
+                            </td>
+                        </ng-container>
+
+                        <tr mat-header-row *matHeaderRowDef="colunas"></tr>
+                        <tr mat-row *matRowDef="let row; columns: colunas" [class.linha-inativa]="!row.ativa"></tr>
+                        <tr class="mat-row" *matNoDataRow>
+                            <td class="mat-cell" [attr.colspan]="colunas.length">
+                                <div class="estado-vazio">
+                                    <mat-icon aria-hidden="true">event_repeat</mat-icon>
+                                    <strong>Nenhuma recorrência cadastrada</strong>
+                                    <p>Cadastre o salário, o aluguel e as contas fixas uma vez e deixe o FinControl lançar todo mês.</p>
+                                    <div class="acoes"><a matButton="filled" routerLink="/recorrencias/new"><mat-icon>add</mat-icon> Nova recorrência</a></div>
+                                </div>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                @if (totalItems() > 0) {
+                    <mat-paginator [length]="totalItems()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+                        [pageSizeOptions]="[5, 10, 20]" (page)="mudarPagina($event)" />
+                }
+            </div>
+        }
+    }
+</section>

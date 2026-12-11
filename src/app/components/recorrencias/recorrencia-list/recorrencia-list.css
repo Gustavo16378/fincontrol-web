@@ -1,0 +1,56 @@
+.acoes-topo {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.acoes-topo mat-progress-spinner {
+    display: inline-block;
+    margin-right: 0.5rem;
+}
+
+.callout-erro .tentar {
+    margin-left: auto;
+}
+
+.descricao {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.descricao > span {
+    display: flex;
+    flex-direction: column;
+}
+
+.icone-tipo {
+    flex-shrink: 0;
+    padding: 6px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+}
+
+.linha2 {
+    font-size: 12px;
+}
+
+.dia {
+    display: inline-grid;
+    place-items: center;
+    min-width: 32px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    background: var(--color-bg);
+    font-weight: 700;
+}
+
+@media (max-width: 600px) {
+    .acoes-topo {
+        width: 100%;
+    }
+
+    .acoes-topo > * {
+        flex: 1 1 auto;
+    }
+}

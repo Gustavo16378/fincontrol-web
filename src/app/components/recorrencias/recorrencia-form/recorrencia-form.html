@@ -1,0 +1,112 @@
+<section class="page">
+    <form class="sheet" [formGroup]="form" (ngSubmit)="salvar()">
+        <header class="sheet-header">
+            <div>
+                <span class="label-caps">Lançamento automático</span>
+                <h1 class="sheet-title">{{ id ? 'Editar recorrência' : 'Nova recorrência' }}</h1>
+            </div>
+            <button mat-icon-button type="button" (click)="voltar()" aria-label="Fechar">
+                <mat-icon>close</mat-icon>
+            </button>
+        </header>
+
+        <div class="sheet-body">
+            <h2 class="sheet-section">O que se repete</h2>
+            <div class="form-grid">
+                <mat-form-field appearance="outline" class="span-all">
+                    <mat-label>Descrição</mat-label>
+                    <input matInput formControlName="descricao" placeholder="Ex.: Aluguel" />
+                    @if (erro('descricao'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Tipo</mat-label>
+                    <mat-select formControlName="idTipo">
+                        @for (tipo of tipos; track tipo.id) {
+                            <mat-option [value]="tipo.id">{{ tipo.nome }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (erro('idTipo'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Valor</mat-label>
+                    <span matTextPrefix>R$&nbsp;</span>
+                    <input matInput type="number" step="0.01" min="0.01" formControlName="valor" placeholder="1500,00" />
+                    @if (erro('valor'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Categoria</mat-label>
+                    <mat-select formControlName="idCategoria">
+                        @for (categoria of categorias(); track categoria.id) {
+                            <mat-option [value]="categoria.id">
+                                <span class="cor"><span class="cor-ponto" [style.background]="categoria.cor"></span>{{ categoria.nome }}</span>
+                            </mat-option>
+                        } @empty {
+                            <mat-option disabled>Nenhuma categoria deste tipo</mat-option>
+                        }
+                    </mat-select>
+                    @if (erro('idCategoria'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Escopo</mat-label>
+                    <mat-select formControlName="idEscopo">
+                        @for (escopo of escopos; track escopo.id) {
+                            <mat-option [value]="escopo.id">{{ escopo.nome }}</mat-option>
+                        }
+                    </mat-select>
+                    @if (erro('idEscopo'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+            </div>
+
+            <h2 class="sheet-section">Quando</h2>
+            <div class="form-grid cols-3">
+                <mat-form-field appearance="outline">
+                    <mat-label>Dia do mês</mat-label>
+                    <input matInput type="number" min="1" max="31" formControlName="diaDoMes" placeholder="10" />
+                    <mat-hint>Em meses curtos, o último dia</mat-hint>
+                    @if (erro('diaDoMes'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Início</mat-label>
+                    <input matInput [matDatepicker]="pickerInicio" formControlName="dataInicio" placeholder="dd/mm/aaaa" />
+                    <mat-datepicker-toggle matIconSuffix [for]="pickerInicio" />
+                    <mat-datepicker #pickerInicio />
+                    @if (erro('dataInicio'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                    <mat-label>Fim (opcional)</mat-label>
+                    <input matInput [matDatepicker]="pickerFim" formControlName="dataFim" placeholder="dd/mm/aaaa" />
+                    <mat-datepicker-toggle matIconSuffix [for]="pickerFim" />
+                    <mat-datepicker #pickerFim />
+                    @if (erro('dataFim'); as e) { <mat-error>{{ e }}</mat-error> }
+                </mat-form-field>
+            </div>
+
+            <div class="opcoes">
+                <label class="opcao">
+                    <span>
+                        <p class="opcao-titulo">Recorrência ativa</p>
+                        <p class="opcao-descricao">Pausada, ela não gera lançamentos até ser ativada de novo.</p>
+                    </span>
+                    <mat-slide-toggle formControlName="ativa" aria-label="Recorrência ativa" />
+                </label>
+            </div>
+        </div>
+
+        <footer class="sheet-footer">
+            @if (id) {
+                <button matButton="outlined" type="button" class="botao-perigo acao-perigo" (click)="excluir()">
+                    <mat-icon>delete</mat-icon>
+                    Excluir
+                </button>
+            }
+            <button matButton="outlined" type="button" (click)="voltar()">Cancelar</button>
+            <button matButton="filled" type="submit" [disabled]="salvando()">Salvar</button>
+        </footer>
+    </form>
+</section>

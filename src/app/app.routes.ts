@@ -43,6 +43,7 @@ import { PagamentoList } from './components/pagamentos/pagamento-list/pagamento-
 import { Perfil } from './components/perfil/perfil';
 import { PlanoCatalogo } from './components/planos/plano-catalogo/plano-catalogo';
 import { metaResolver } from './resolvers/meta-resolver';
+import { recorrenciaResolver } from './resolvers/recorrencia-resolver';
 
 export const routes: Routes = [
     {path: 'login', component: Login, title: 'Entrar', canActivate: [visitanteGuard]},
@@ -82,6 +83,14 @@ export const routes: Routes = [
             {path: 'metas/edit/:id', title: 'Editar Meta',
                 loadComponent: () => import('./components/metas/meta-form/meta-form').then((m) => m.MetaForm),
                 resolve: { meta: metaResolver }},
+
+            {path: 'recorrencias', title: 'Recorrências',
+                loadComponent: () => import('./components/recorrencias/recorrencia-list/recorrencia-list').then((m) => m.RecorrenciaList)},
+            {path: 'recorrencias/new', title: 'Nova Recorrência',
+                loadComponent: () => import('./components/recorrencias/recorrencia-form/recorrencia-form').then((m) => m.RecorrenciaForm)},
+            {path: 'recorrencias/edit/:id', title: 'Editar Recorrência',
+                loadComponent: () => import('./components/recorrencias/recorrencia-form/recorrencia-form').then((m) => m.RecorrenciaForm),
+                resolve: { recorrencia: recorrenciaResolver }},
 
             {path: 'contatos', component: ContatoList, title: 'Lista de Contatos'},
             {path: 'contatos/new', component: ContatoForm, title: 'Novo Contato'},
