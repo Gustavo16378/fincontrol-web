@@ -1095,6 +1095,20 @@ textarea.mat-mdc-input-element {
         row-gap: 0.5rem;
     }
 
+    /* dica ou erro de duas linhas empurra o campo de baixo em vez de ficar por cima dele */
+    .mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper .mat-mdc-form-field-hint-wrapper,
+    .mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper .mat-mdc-form-field-error-wrapper {
+        position: static;
+    }
+
+    .mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper .mat-mdc-form-field-bottom-align::before {
+        display: none;
+    }
+
+    .mat-mdc-form-field .mat-mdc-form-field-subscript-wrapper {
+        min-height: 20px;
+    }
+
     .filters .filter-nome {
         max-width: none;
     }
