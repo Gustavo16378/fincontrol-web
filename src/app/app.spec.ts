@@ -55,6 +55,21 @@ describe('App', () => {
     expect((fixture.nativeElement as HTMLElement).querySelector('a[href="/perfil"]')).not.toBeNull();
   });
 
+  it('menu do usuario comeca pelo Inicio e tem as telas da area do cliente', async () => {
+    entrarComo(TOKEN_USER);
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    responderSino();
+    await fixture.whenStable();
+
+    const links = [...(fixture.nativeElement as HTMLElement).querySelectorAll('#nav-operacional ~ a')]
+      .map((a) => a.getAttribute('href'));
+    expect(links).toEqual([
+      '/inicio', '/transacoes', '/categorias', '/metas', '/recorrencias', '/contatos', '/irpf',
+      '/minha-assinatura', '/planos/catalogo',
+    ]);
+  });
+
   it('mostra o sino com o total de nao lidas para o usuario', async () => {
     entrarComo(TOKEN_USER);
     const fixture = TestBed.createComponent(App);

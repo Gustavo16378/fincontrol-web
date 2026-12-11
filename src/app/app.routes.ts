@@ -53,7 +53,7 @@ export const routes: Routes = [
 
     // tudo abaixo exige login
     {path: '', canActivateChild: [authGuard], children: [
-        // tela inicial depende do papel: admin -> /painel, usuario -> /transacoes
+        // tela inicial depende do papel: admin -> /painel, usuario -> /inicio
         {path: '', pathMatch: 'full', redirectTo: () => inject(AuthService).rotaInicial()},
 
         // catalogo de planos: usuario (ve o proprio plano destacado) e admin (confere as imagens).

@@ -88,7 +88,7 @@ describe('AuthService (login pela API)', () => {
     expect(removeItem).toHaveBeenCalledWith('fincontrol.sessao');
   });
 
-  it('admin puro cai no painel e usuario em transacoes', () => {
+  it('admin puro cai no painel e usuario no inicio', () => {
     entrarComo(TOKEN_ADMIN);
     expect(auth.isAdmin()).toBe(true);
     expect(auth.temRoleUser()).toBe(false);
@@ -96,7 +96,7 @@ describe('AuthService (login pela API)', () => {
 
     entrarComo(TOKEN_USER);
     expect(auth.isAdmin()).toBe(false);
-    expect(auth.rotaInicial()).toBe('/transacoes');
+    expect(auth.rotaInicial()).toBe('/inicio');
   });
 
   it('le o nome com acento do token', () => {

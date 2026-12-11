@@ -71,7 +71,7 @@ describe('guards de autenticacao', () => {
       preparar(TOKEN_USER);
       const avisar = vi.spyOn(TestBed.inject(MatSnackBar), 'open');
 
-      expect(destino(rodar(adminGuard, {}, '/painel'))).toBe('/transacoes');
+      expect(destino(rodar(adminGuard, {}, '/painel'))).toBe('/inicio');
       expect(avisar).toHaveBeenCalled();
     });
   });

@@ -82,7 +82,7 @@ export class AuthService {
   readonly temRoleUser = computed(() => !AUTH_HABILITADA || this.roles().includes('USER'));
   // tela inicial de cada papel: admin puro vai para o painel da area administrativa
   rotaInicial(): string {
-    return this.isAdmin() && !this.temRoleUser() ? '/painel' : '/transacoes';
+    return this.isAdmin() && !this.temRoleUser() ? '/painel' : '/inicio';
   }
 
   readonly nome = computed(

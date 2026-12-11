@@ -26,14 +26,29 @@
                 @if (auth.temRoleUser()) {
                     <div class="nav-section" role="group" aria-labelledby="nav-operacional">
                         <span class="nav-label label-caps" id="nav-operacional">Operacional</span>
+                        <a routerLink="/inicio" routerLinkActive="active">
+                            <mat-icon aria-hidden="true">space_dashboard</mat-icon> Início
+                        </a>
                         <a routerLink="/transacoes" routerLinkActive="active">
                             <mat-icon aria-hidden="true">swap_vert</mat-icon> Transações
                         </a>
                         <a routerLink="/categorias" routerLinkActive="active">
                             <mat-icon aria-hidden="true">category</mat-icon> Categorias
                         </a>
+                        <a routerLink="/metas" routerLinkActive="active">
+                            <mat-icon aria-hidden="true">flag</mat-icon> Metas
+                        </a>
+                        <a routerLink="/recorrencias" routerLinkActive="active">
+                            <mat-icon aria-hidden="true">event_repeat</mat-icon> Recorrências
+                        </a>
                         <a routerLink="/contatos" routerLinkActive="active">
                             <mat-icon aria-hidden="true">contacts</mat-icon> Contatos
+                        </a>
+                        <a routerLink="/irpf" routerLinkActive="active">
+                            <mat-icon aria-hidden="true">calculate</mat-icon> Simulador IRPF
+                        </a>
+                        <a routerLink="/minha-assinatura" routerLinkActive="active">
+                            <mat-icon aria-hidden="true">workspace_premium</mat-icon> Minha assinatura
                         </a>
                         <a routerLink="/planos/catalogo" routerLinkActive="active">
                             <mat-icon aria-hidden="true">storefront</mat-icon> Catálogo de planos
