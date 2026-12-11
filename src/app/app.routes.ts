@@ -92,6 +92,9 @@ export const routes: Routes = [
                 loadComponent: () => import('./components/recorrencias/recorrencia-form/recorrencia-form').then((m) => m.RecorrenciaForm),
                 resolve: { recorrencia: recorrenciaResolver }},
 
+            {path: 'irpf', title: 'Simulador de IRPF',
+                loadComponent: () => import('./components/irpf/simulador-irpf/simulador-irpf').then((m) => m.SimuladorIrpf)},
+
             {path: 'contatos', component: ContatoList, title: 'Lista de Contatos'},
             {path: 'contatos/new', component: ContatoForm, title: 'Novo Contato'},
             {path: 'contatos/edit/:id', component: ContatoForm, title: 'Editar Contato',
