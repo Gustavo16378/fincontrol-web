@@ -2,6 +2,7 @@ import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { switchMap, catchError, of, tap, throwError } from 'rxjs';
 import { AuthService } from '../services/auth.service';
+import { ehBloqueioDoPlano } from '../utils/plano-bloqueio';
 import { avisoDeAcessoNegado } from './acesso-negado';
 import { AUTH_HABILITADA } from './auth-config';
 
@@ -20,12 +21,14 @@ export const authInterceptor: HttpInterceptorFn = (req, next) => {
 
   const avisarAcessoNegado = avisoDeAcessoNegado();
 
-  // 403 = logado, mas sem o papel exigido: avisa, e o erro segue para quem chamou
+  // 403 = logado, mas sem o papel exigido: avisa, e o erro segue para quem chamou.
+  // O 403 de modulo fora do plano (RN17) nao e falta de permissao: a tela mostra o bloqueio do plano.
   const enviarCom = (accessToken: string) =>
     next(req.clone({ setHeaders: { Authorization: `Bearer ${accessToken}` } })).pipe(
       tap({
         error: (erro) => {
-          if (erro instanceof HttpErrorResponse && erro.status === 403) avisarAcessoNegado();
+          if (erro instanceof HttpErrorResponse && erro.status === 403 && !ehBloqueioDoPlano(erro))
+            avisarAcessoNegado();
         },
       }),
     );

@@ -16,6 +16,7 @@ import { TIPOS_TRANSACAO, TipoTransacao } from '../../../models/tipo-transacao';
 import { CategoriaService, PagedResponse } from '../../../services/categoria.service';
 import { TransacaoService } from '../../../services/transacao.service';
 import { deDataIso, paraDataIso } from '../../../utils/data';
+import { avisarLimiteDoPlano, mensagemDeLimiteDoPlano } from '../../../utils/plano-bloqueio';
 
 @Component({
   imports: [
@@ -93,6 +94,12 @@ export class TransacaoForm implements OnInit {
         this.router.navigate(['/transacoes']);
       },
       error: (error: unknown) => {
+        // limite de transacoes do mes do plano (RN17): mensagem do back com o atalho para os planos
+        const limite = mensagemDeLimiteDoPlano(error);
+        if (limite) {
+          avisarLimiteDoPlano(this.snack, this.router, limite);
+          return;
+        }
         this.exibirMensagem('Erro ao salvar transação!');
         console.error('Erro ao salvar transação:', error);
       },
