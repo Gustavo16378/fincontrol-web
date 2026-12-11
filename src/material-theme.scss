@@ -51,28 +51,30 @@ html {
     )
   );
 
-  // primario verde, secundario com contorno; cantos de 6px, 600 de peso e 10px x 20px de respiro
+  // primario verde com texto azul-marinho, secundario com contorno; 600 de peso
   @include mat.button-overrides(
     (
       filled-container-height: 40px,
       outlined-container-height: 40px,
       text-container-height: 40px,
-      filled-container-shape: var(--radius-sm),
-      outlined-container-shape: var(--radius-sm),
-      text-container-shape: var(--radius-sm),
-      tonal-container-shape: var(--radius-sm),
-      filled-horizontal-padding: 20px,
-      outlined-horizontal-padding: 20px,
+      filled-container-shape: 10px,
+      outlined-container-shape: 10px,
+      text-container-shape: 10px,
+      tonal-container-shape: 10px,
+      filled-horizontal-padding: 18px,
+      outlined-horizontal-padding: 18px,
       filled-container-color: var(--color-accent),
       filled-label-text-color: var(--color-on-accent),
       filled-label-text-weight: 600,
       filled-hover-state-layer-opacity: 0,
-      outlined-outline-color: var(--color-border),
+      outlined-outline-color: var(--color-border-strong),
       outlined-label-text-color: var(--color-text-primary),
       outlined-label-text-weight: 600,
       outlined-hover-state-layer-opacity: 0,
       text-label-text-color: var(--color-text-primary),
       text-label-text-weight: 600,
+      filled-disabled-container-color: var(--color-surface-sunken),
+      filled-disabled-label-text-color: var(--color-text-muted),
     )
   );
 
@@ -80,16 +82,16 @@ html {
   @include mat.form-field-overrides(
     (
       container-text-size: 14px,
-      outlined-container-shape: var(--radius-sm),
-      outlined-outline-color: var(--color-border),
+      outlined-container-shape: 10px,
+      outlined-outline-color: var(--color-border-strong),
       outlined-hover-outline-color: var(--color-text-muted),
-      outlined-focus-outline-color: var(--color-accent),
-      outlined-focus-outline-width: 1px,
+      outlined-focus-outline-color: var(--color-accent-strong),
+      outlined-focus-outline-width: 1.5px,
       outlined-label-text-size: 13px,
       outlined-label-text-weight: 500,
       outlined-label-text-color: var(--color-text-secondary),
       outlined-hover-label-text-color: var(--color-text-secondary),
-      outlined-focus-label-text-color: var(--color-accent),
+      outlined-focus-label-text-color: var(--color-accent-strong),
       outlined-input-text-color: var(--color-text-primary),
       outlined-input-text-placeholder-color: var(--color-text-muted),
     )
@@ -106,7 +108,7 @@ html {
     (
       container-color: var(--color-surface),
       supporting-text-color: var(--color-text-primary),
-      button-color: var(--color-accent),
+      button-color: var(--color-accent-strong),
       container-shape: var(--radius-md),
     )
   );

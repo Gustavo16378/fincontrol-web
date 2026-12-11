@@ -9,59 +9,72 @@
     /* cores principais */
     --color-primary: #1B2A4A;
     --color-primary-light: #243556;
+    --color-primary-dark: #13203B;
     --color-accent: #00C896;
     --color-accent-hover: #00B386;
-    --color-accent-soft: rgba(0, 200, 150, 0.1);
-    --color-on-accent: #FFFFFF;
+    --color-accent-soft: rgba(0, 200, 150, 0.12);
+    /* verde escuro para texto e links sobre fundo claro (o #00C896 nao passa no contraste AA) */
+    --color-accent-strong: #007A5A;
+    /* texto sobre o verde: azul-marinho, que da 8:1 de contraste (branco daria 2:1) */
+    --color-on-accent: #0E1A33;
+    --color-on-danger: #FFFFFF;
 
     /* superficies */
-    --color-bg: #F5F6FA;
+    --color-bg: #F3F5F9;
     --color-surface: #FFFFFF;
-    --color-surface-hover: #F8F9FC;
+    --color-surface-hover: #F7F9FC;
+    --color-surface-sunken: #EEF1F6;
 
     /* textos */
     --color-text-primary: #1B2A4A;
-    --color-text-secondary: #6B7A99;
-    --color-text-muted: #9AA4B8;
+    --color-text-secondary: #5D6B88;
+    --color-text-muted: #8A95AB;
 
-    /* semanticas (o "soft" e o fundo das etiquetas e avisos) */
+    /* semanticas: a cor base (barras, icones), o "soft" (fundo de etiquetas e avisos) e o "text" (texto AA) */
     --color-success: #00C896;
     --color-success-soft: var(--color-accent-soft);
+    --color-success-text: #007A5A;
     --color-warning: #F5A623;
-    --color-warning-soft: rgba(245, 166, 35, 0.1);
+    --color-warning-soft: rgba(245, 166, 35, 0.14);
+    --color-warning-text: #8F5500;
     --color-danger: #E74C5E;
-    --color-danger-hover: #D93F51;
-    --color-danger-soft: rgba(231, 76, 94, 0.1);
+    --color-danger-hover: #B42A3F;
+    --color-danger-strong: #C42F45;
+    --color-danger-soft: rgba(231, 76, 94, 0.11);
+    --color-danger-text: #C42F45;
     --color-info: #4A9BF5;
-    --color-info-soft: rgba(74, 155, 245, 0.1);
+    --color-info-soft: rgba(74, 155, 245, 0.12);
+    --color-info-text: #2563C9;
 
     /* bordas e divisores */
-    --color-border: #E2E6EF;
-    --color-divider: #EEF0F5;
+    --color-border: #E1E6EF;
+    --color-border-strong: #CDD4E1;
+    --color-divider: #ECEFF5;
 
     /* barra lateral e painel de marca (login/cadastro) */
-    --sidebar-bg: linear-gradient(180deg, #1B2A4A 0%, #15223D 100%);
-    --sidebar-text: rgba(255, 255, 255, 0.65);
-    --sidebar-text-muted: rgba(255, 255, 255, 0.4);
+    --sidebar-bg: linear-gradient(180deg, #1B2A4A 0%, #13203B 100%);
+    --sidebar-text: rgba(255, 255, 255, 0.72);
+    --sidebar-text-muted: rgba(255, 255, 255, 0.5);
     --sidebar-text-active: #FFFFFF;
-    --sidebar-hover: rgba(255, 255, 255, 0.08);
-    --sidebar-active-bg: rgba(0, 200, 150, 0.15);
+    --sidebar-hover: rgba(255, 255, 255, 0.07);
+    --sidebar-active-bg: rgba(0, 200, 150, 0.14);
     --sidebar-divider: rgba(255, 255, 255, 0.08);
-    --avatar-bg: linear-gradient(135deg, var(--color-accent), var(--color-info));
+    --avatar-bg: linear-gradient(135deg, var(--color-accent), #7CDCF5);
 
-    /* sombras */
-    --shadow-sm: 0 1px 3px rgba(27, 42, 74, 0.06);
-    --shadow-md: 0 4px 12px rgba(27, 42, 74, 0.08);
-    --shadow-lg: 0 8px 24px rgba(27, 42, 74, 0.1);
+    /* sombras em camadas, tingidas de azul-marinho */
+    --shadow-sm: 0 1px 2px rgba(16, 30, 60, 0.05), 0 1px 3px rgba(16, 30, 60, 0.04);
+    --shadow-md: 0 2px 4px rgba(16, 30, 60, 0.04), 0 8px 20px -6px rgba(16, 30, 60, 0.12);
+    --shadow-lg: 0 4px 8px rgba(16, 30, 60, 0.05), 0 24px 48px -12px rgba(16, 30, 60, 0.22);
 
-    /* cantos */
-    --radius-sm: 6px;
-    --radius-md: 10px;
+    /* cantos: controles (botao, campo) < cartoes < blocos grandes */
+    --radius-sm: 8px;
+    --radius-md: 12px;
     --radius-lg: 16px;
+    --radius-xl: 24px;
     --radius-full: 9999px;
 
-    --font-sans: 'Plus Jakarta Sans', sans-serif;
-    --transition: all 0.2s ease;
+    --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif;
+    --transition: all 0.18s ease;
 }
 
 body {
@@ -70,7 +83,15 @@ body {
     font-family: var(--font-sans);
     font-size: 14px;
     font-weight: 400;
+    line-height: 1.5;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* foco visivel de teclado em tudo que e clicavel */
+:focus-visible {
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
 }
 
 /* campos, botoes e tabelas nao herdam a fonte do body por padrao */
@@ -87,7 +108,8 @@ textarea {
 }
 
 a {
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
+    font-weight: 600;
     text-decoration: none;
     transition: var(--transition);
 }
@@ -104,7 +126,7 @@ a:hover {
     gap: 1.5rem;
     max-width: 1280px;
     margin: 0 auto;
-    padding: 2rem;
+    padding: 2rem 2.5rem 3rem;
 }
 
 .page-header {
@@ -118,23 +140,23 @@ a:hover {
 .page-title {
     margin: 0;
     color: var(--color-text-primary);
-    font-size: 1.75rem;
-    line-height: 2.25rem;
+    font-size: 1.875rem;
+    line-height: 1.2;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    letter-spacing: -0.025em;
 }
 
 .page-subtitle {
-    margin: 0.25rem 0 0;
+    margin: 0.35rem 0 0;
     color: var(--color-text-secondary);
+    font-size: 0.95rem;
 }
 
-/* rotulo pequeno em caixa alta (sobretitulos, rotulos de resumo) */
+/* rotulo pequeno (sobretitulos, rotulos de resumo): o nome ficou, mas sem caixa alta */
 .label-caps {
-    font-size: 0.7rem;
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0.01em;
     color: var(--color-text-secondary);
 }
 
@@ -177,8 +199,9 @@ a:hover {
     flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem 1rem;
-    padding: 1.5rem;
-    border-radius: var(--radius-md);
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     background: var(--color-surface);
     box-shadow: var(--shadow-sm);
 }
@@ -213,7 +236,8 @@ a:hover {
 
 .data-card {
     overflow: hidden;
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     background: var(--color-surface);
     box-shadow: var(--shadow-sm);
 }
@@ -234,19 +258,19 @@ a:hover {
     --mat-table-header-container-height: 44px;
     --mat-table-row-item-container-height: 56px;
     --mat-table-header-headline-color: var(--color-text-secondary);
-    --mat-table-header-headline-size: 12px;
+    --mat-table-header-headline-size: 12.5px;
     --mat-table-header-headline-weight: 600;
-    --mat-table-header-headline-tracking: 0.5px;
+    --mat-table-header-headline-tracking: 0;
     --mat-table-row-item-label-text-color: var(--color-text-primary);
     width: 100%;
 }
 
 .data-card .mat-mdc-header-row {
-    background: var(--color-bg);
+    background: var(--color-surface-hover);
 }
 
 .data-card .mat-mdc-header-cell {
-    text-transform: uppercase;
+    border-bottom-color: var(--color-border);
     white-space: nowrap;
 }
 
@@ -345,11 +369,11 @@ a:hover {
 }
 
 .data-card .valor-receita {
-    color: var(--color-success);
+    color: var(--color-success-text);
 }
 
 .data-card .valor-despesa {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .icone-acao {
@@ -358,11 +382,11 @@ a:hover {
 }
 
 .icone-acao:hover:not([disabled]) {
-    --mat-icon-button-icon-color: var(--color-accent);
+    --mat-icon-button-icon-color: var(--color-accent-strong);
 }
 
 .icone-acao.perigo:hover:not([disabled]) {
-    --mat-icon-button-icon-color: var(--color-danger);
+    --mat-icon-button-icon-color: var(--color-danger-text);
 }
 
 /* estado vazio dentro da tabela */
@@ -383,35 +407,36 @@ a:hover {
 .tag {
     display: inline-flex;
     align-items: center;
-    padding: 4px 12px;
+    gap: 0.35rem;
+    padding: 3px 10px;
     border-radius: var(--radius-full);
-    background: var(--color-divider);
+    background: var(--color-surface-sunken);
     color: var(--color-text-secondary);
-    font-size: 13px;
+    font-size: 12.5px;
     font-weight: 600;
-    line-height: 1.3;
+    line-height: 1.35;
     white-space: nowrap;
 }
 
 .tag-ok {
     background: var(--color-success-soft);
-    color: var(--color-success);
+    color: var(--color-success-text);
 }
 
 .tag-alerta {
     background: var(--color-warning-soft);
-    color: var(--color-warning);
+    color: var(--color-warning-text);
 }
 
 .tag-erro {
     background: var(--color-danger-soft);
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .tag-admin,
 .tag-info {
     background: var(--color-info-soft);
-    color: var(--color-info);
+    color: var(--color-info-text);
 }
 
 /* ===== Avisos ===== */
@@ -475,9 +500,10 @@ a:hover {
     max-width: 760px;
     margin: 2rem auto;
     overflow: hidden;
-    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
     background: var(--color-surface);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--shadow-md);
 }
 
 .sheet-header {
@@ -485,36 +511,35 @@ a:hover {
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
-    padding: 1.5rem;
+    padding: 1.5rem 1.75rem;
     border-bottom: 1px solid var(--color-divider);
 }
 
 .sheet-title {
     margin: 0.15rem 0 0;
     color: var(--color-text-primary);
-    font-size: 1.35rem;
+    font-size: 1.4rem;
     font-weight: 800;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.02em;
 }
 
 .sheet-body {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
-    padding: 1.5rem;
+    padding: 1.5rem 1.75rem;
 }
 
-/* titulo de secao: caixa alta com uma barra verde a esquerda */
+/* titulo de secao: uma barra verde a esquerda */
 .sheet-section {
     display: flex;
     align-items: center;
     gap: 0.6rem;
-    margin: 1rem 0 0.75rem;
-    color: var(--color-text-secondary);
-    font-size: 13px;
+    margin: 1.25rem 0 0.75rem;
+    color: var(--color-text-primary);
+    font-size: 14px;
     font-weight: 700;
-    letter-spacing: 0.8px;
-    text-transform: uppercase;
+    letter-spacing: 0;
 }
 
 .sheet-section::before {
@@ -536,7 +561,7 @@ a:hover {
     align-items: center;
     justify-content: flex-end;
     gap: 0.75rem;
-    padding: 1rem 1.5rem;
+    padding: 1rem 1.75rem;
     border-top: 1px solid var(--color-divider);
     background: var(--color-surface-hover);
 }
@@ -616,10 +641,8 @@ a:hover {
 }
 
 .dados dt {
-    font-size: 12px;
+    font-size: 12.5px;
     font-weight: 500;
-    letter-spacing: 0.5px;
-    text-transform: uppercase;
     color: var(--color-text-secondary);
 }
 
@@ -667,9 +690,9 @@ textarea.mat-mdc-input-element {
 
 /* destrutivo: vermelho */
 .botao-perigo.mat-mdc-button-base {
-    --mat-button-filled-container-color: var(--color-danger);
-    --mat-button-filled-label-text-color: var(--color-on-accent);
-    --mat-button-outlined-label-text-color: var(--color-danger);
+    --mat-button-filled-container-color: var(--color-danger-strong);
+    --mat-button-filled-label-text-color: var(--color-on-danger);
+    --mat-button-outlined-label-text-color: var(--color-danger-text);
     --mat-button-outlined-outline-color: color-mix(in srgb, var(--color-danger) 40%, transparent);
 }
 
@@ -741,11 +764,11 @@ textarea.mat-mdc-input-element {
 }
 
 .texto-receita {
-    color: var(--color-success);
+    color: var(--color-success-text);
 }
 
 .texto-despesa {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 /* tela ou cartao sem dados: icone, frase e a acao que resolve */
@@ -805,8 +828,8 @@ textarea.mat-mdc-input-element {
 }
 
 .escolha:focus-visible {
-    outline: 3px solid var(--color-accent-soft);
-    outline-offset: 1px;
+    outline: 2px solid var(--color-accent-strong);
+    outline-offset: 2px;
 }
 
 .escolha.escolhida {
@@ -853,9 +876,9 @@ textarea.mat-mdc-input-element {
 
 .indicador-valor {
     color: var(--color-text-primary);
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+    font-size: 1.625rem;
+    font-weight: 800;
+    letter-spacing: -0.025em;
     white-space: nowrap;
     font-variant-numeric: tabular-nums;
 }
@@ -944,16 +967,38 @@ textarea.mat-mdc-input-element {
 
 @media (max-width: 768px) {
     .page {
-        padding: 1.25rem 1rem;
+        gap: 1.25rem;
+        padding: 1.25rem 1rem 2rem;
+    }
+
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    /* acoes do cabecalho da pagina ocupam a linha toda, lado a lado */
+    .page-header > :not(div):not(nav),
+    .page-header > .acoes,
+    .page-header > .page-actions {
+        flex: 1 1 auto;
     }
 
     .filters {
-        padding: 1rem;
+        padding: 0.75rem;
     }
 
     .sheet {
-        margin: 1rem auto;
-        border-radius: 0;
+        width: auto;
+        margin: 1rem;
+        box-shadow: var(--shadow-sm);
+    }
+
+    .sheet-header,
+    .sheet-body {
+        padding: 1.25rem;
+    }
+
+    .sheet-footer {
+        padding: 0.875rem 1.25rem;
     }
 
     .form-grid,
