@@ -5,7 +5,7 @@
             @if (auth.isAdmin()) {
                 <p class="page-subtitle">Como os clientes veem os planos ativos e as imagens.</p>
             } @else {
-                <p class="page-subtitle">Para trocar de plano, fale com o atendimento do FinControl.</p>
+                <p class="page-subtitle">Escolha um plano e assine em poucos passos. A troca para um plano mais barato vale na próxima cobrança.</p>
             }
         </div>
         @if (auth.isAdmin()) {
@@ -51,6 +51,17 @@
 
                             @if (item.atual && !item.plano.ativo) {
                                 <p class="secundario">Não disponível para novas assinaturas.</p>
+                            }
+
+                            <!-- so quem tem assinatura (role USER) assina; o admin puro so confere o catalogo -->
+                            @if (auth.temRoleUser()) {
+                                @if (item.atual) {
+                                    <a matButton="outlined" class="acao-card" routerLink="/minha-assinatura">Ver minha assinatura</a>
+                                } @else if (item.plano.ativo) {
+                                    <a matButton="filled" class="acao-card" [routerLink]="['/assinar', item.plano.id]">
+                                        Assinar {{ item.plano.nome }}
+                                    </a>
+                                }
                             }
                         </div>
                     </article>

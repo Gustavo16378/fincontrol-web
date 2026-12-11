@@ -95,4 +95,20 @@ describe('PlanoCatalogo', () => {
     expect(elemento.querySelector('a[href="/planos"]')?.textContent).toContain('Voltar para Planos');
     expect(elemento.textContent).not.toContain('fale com o atendimento');
   });
+
+  it('o usuario ve "Assinar" nos planos que nao sao o dele', () => {
+    abrir(TOKEN_USER);
+    const cards = responder(catalogo).querySelectorAll('article.card');
+
+    expect(cards[0].querySelector('a[href="/assinar/1"]')?.textContent).toContain('Assinar Gratuito');
+    expect(cards[1].querySelector('a[href^="/assinar"]')).toBeNull();
+    expect(cards[1].querySelector('a[href="/minha-assinatura"]')).not.toBeNull();
+  });
+
+  it('o admin nao ve o botao de assinar', () => {
+    abrir(TOKEN_ADMIN);
+    const elemento = responder(catalogo);
+
+    expect(elemento.querySelector('a[href^="/assinar"]')).toBeNull();
+  });
 });

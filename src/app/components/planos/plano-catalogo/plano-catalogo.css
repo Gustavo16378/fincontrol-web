@@ -8,6 +8,8 @@
 }
 
 .card {
+    display: flex;
+    flex-direction: column;
     height: 100%;
     overflow: hidden;
     border: 1px solid var(--color-border);
@@ -26,7 +28,15 @@
 }
 
 .card-corpo {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
     padding: 1rem 1.25rem 1.25rem;
+}
+
+.acao-card {
+    width: 100%;
+    margin-top: auto;
 }
 
 .card-titulo {
@@ -54,7 +64,7 @@
 }
 
 .recursos {
-    margin: 0.75rem 0 0;
+    margin: 0.75rem 0 1rem;
     padding-left: 1.1rem;
     line-height: 1.7;
 }
