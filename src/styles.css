@@ -77,6 +77,13 @@
     --transition: all 0.18s ease;
 }
 
+/* largura e altura contam a borda e o respiro (evita cartoes com height: 100% vazando da grade) */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
     background: var(--color-bg);
     color: var(--color-text-primary);
@@ -1082,6 +1089,10 @@ textarea.mat-mdc-input-element {
 
     .form-grid .span-2 {
         grid-column: auto;
+    }
+
+    .form-grid {
+        row-gap: 0.5rem;
     }
 
     .filters .filter-nome {

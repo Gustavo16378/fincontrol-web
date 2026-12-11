@@ -1,6 +1,6 @@
 .layout {
     display: grid;
-    grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
+    grid-template-columns: minmax(300px, 420px) minmax(0, 1fr);
     align-items: start;
     gap: 1.25rem;
 }
@@ -27,7 +27,11 @@
 
 .simular {
     width: 100%;
-    margin-top: 0.5rem;
+    margin-top: 1rem;
+}
+
+.formulario .mat-mdc-form-field-hint {
+    white-space: nowrap;
 }
 
 .resultado {

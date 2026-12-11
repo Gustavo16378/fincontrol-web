@@ -148,9 +148,9 @@
     font-weight: 800;
 }
 
-.texto-ok { color: var(--color-success); }
-.texto-alerta { color: #B7791F; }
-.texto-erro { color: var(--color-danger); }
+.texto-ok { color: var(--color-success-text); }
+.texto-alerta { color: var(--color-warning-text); }
+.texto-erro { color: var(--color-danger-text); }
 
 .card-acoes {
     display: flex;

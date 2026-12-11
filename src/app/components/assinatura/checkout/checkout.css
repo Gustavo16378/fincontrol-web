@@ -105,7 +105,7 @@
 }
 
 .efeito-agora { color: var(--color-success); }
-.efeito-agendado { color: #B7791F; }
+.efeito-agendado { color: var(--color-warning-text); }
 .efeito-erro { color: var(--color-danger); }
 
 .calculando {

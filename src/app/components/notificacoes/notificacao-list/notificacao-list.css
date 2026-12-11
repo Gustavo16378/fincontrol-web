@@ -42,9 +42,9 @@
     color: inherit;
 }
 
-.tom-ok { background: var(--color-success-soft); color: var(--color-success); }
+.tom-ok { background: var(--color-success-soft); color: var(--color-success-text); }
 .tom-alerta { background: var(--color-warning-soft); color: var(--color-warning); }
-.tom-erro { background: var(--color-danger-soft); color: var(--color-danger); }
+.tom-erro { background: var(--color-danger-soft); color: var(--color-danger-text); }
 .tom-info { background: var(--color-info-soft); color: var(--color-info); }
 
 .texto {
