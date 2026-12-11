@@ -13,4 +13,6 @@ export class Transacao {
     escopo?: EscopoTransacao;
     idCategoria?: number;
     categoria?: Categoria;
+    // preenchido quando a transacao foi gerada por uma recorrencia
+    idRecorrencia?: number | null;
 }

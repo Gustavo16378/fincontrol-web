@@ -10,3 +10,16 @@
 .mat-column-valor {
     font-weight: 600;
 }
+
+.descricao {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.recorrente {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+    color: var(--color-info);
+}

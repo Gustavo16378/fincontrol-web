@@ -9,6 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatPaginatorModule, PageEvent } from '@angular/material/paginator';
 import { MatSelectModule } from '@angular/material/select';
 import { MatTableDataSource, MatTableModule } from '@angular/material/table';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { Subject, debounceTime, distinctUntilChanged } from 'rxjs';
 import { Categoria } from '../../../models/categoria.model';
 import { Transacao } from '../../../models/transacao.model';
@@ -27,6 +28,7 @@ import { TransacaoService } from '../../../services/transacao.service';
     MatPaginatorModule,
     MatButtonModule,
     MatIconModule,
+    MatTooltipModule,
     RouterLink,
   ],
   selector: 'app-transacao-list',
