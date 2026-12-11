@@ -1,0 +1,198 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Minha assinatura</h1>
+            <p class="page-subtitle">Seu plano, o uso no mês e os pagamentos</p>
+        </div>
+        @if (assinatura(); as a) {
+            <div class="acoes-topo">
+                @if (!gratuito() && !a.trocaAgendada) {
+                    <button matButton="outlined" type="button" class="botao-perigo" (click)="cancelar()" [disabled]="processando()">
+                        Cancelar plano
+                    </button>
+                }
+                <a matButton="filled" [routerLink]="rotaCatalogo">
+                    <mat-icon>swap_horiz</mat-icon>
+                    {{ gratuito() ? 'Ver planos pagos' : 'Trocar de plano' }}
+                </a>
+            </div>
+        }
+    </header>
+
+    @if (erro()) {
+        <div class="callout callout-erro" role="alert">
+            <mat-icon aria-hidden="true">error</mat-icon>
+            <span>Não foi possível carregar a sua assinatura.</span>
+            <button matButton type="button" class="tentar" (click)="carregar()">Tentar de novo</button>
+        </div>
+    } @else if (carregando() && !assinatura()) {
+        <div class="grade">
+            <div class="esqueleto plano-esqueleto"></div>
+            <div class="esqueleto uso-esqueleto"></div>
+        </div>
+    }
+
+    @if (assinatura(); as a) {
+        @if (pendente()) {
+            <p class="callout callout-erro" role="alert">
+                <mat-icon aria-hidden="true">credit_card_off</mat-icon>
+                <span>
+                    O último pagamento foi recusado ({{ a.tentativasRecusadas }} {{ a.tentativasRecusadas === 1 ? 'tentativa' : 'tentativas' }}).
+                    Uma nova tentativa é feita automaticamente; na 3ª recusa seguida, a conta volta ao plano Gratuito.
+                </span>
+            </p>
+        }
+
+        <div class="grade" [class.atualizando]="carregando() || processando()">
+            <!-- ===== plano atual ===== -->
+            <article class="bloco plano">
+                <div class="plano-topo">
+                    <span class="selo-icone" aria-hidden="true"><mat-icon>workspace_premium</mat-icon></span>
+                    <div>
+                        <span class="label-caps">Plano atual</span>
+                        <h2 class="plano-nome">{{ a.nomePlano }}</h2>
+                    </div>
+                    <span class="tag status" [class.tag-ok]="a.status.id === 2" [class.tag-erro]="a.status.id === 1">{{ a.status.nome }}</span>
+                </div>
+
+                <p class="preco">
+                    @if (gratuito()) {
+                        Grátis
+                    } @else {
+                        {{ a.valor | currency: 'BRL' }}<span>/{{ a.periodicidade.id === 2 ? 'ano' : 'mês' }}</span>
+                    }
+                </p>
+
+                <dl class="dados">
+                    <div><dt>Periodicidade</dt><dd>{{ gratuito() ? '—' : a.periodicidade.nome }}</dd></div>
+                    <div><dt>Forma de pagamento</dt><dd>{{ a.formaPagamento.nome }}</dd></div>
+                    <div><dt>Próxima cobrança</dt><dd>{{ a.dataProximaCobranca ? (a.dataProximaCobranca | date) : 'Sem cobrança' }}</dd></div>
+                    <div><dt>Assinante desde</dt><dd>{{ a.dataInicio | date }}</dd></div>
+                    @if (a.codigoCupom) {
+                        <div><dt>Cupom</dt><dd><span class="codigo">{{ a.codigoCupom }}</span> −{{ a.percentualDesconto | number: '1.0-2' }}%</dd></div>
+                    }
+                </dl>
+
+                @if (a.trocaAgendada; as troca) {
+                    <div class="callout callout-alerta agendada">
+                        <mat-icon aria-hidden="true">{{ cancelamentoAgendado() ? 'event_busy' : 'schedule' }}</mat-icon>
+                        <span>
+                            @if (cancelamentoAgendado()) {
+                                <strong>Cancelamento agendado.</strong> Em {{ troca.data | date }} sua conta volta para o plano {{ troca.nomePlano }}.
+                            } @else {
+                                <strong>Troca agendada</strong> para o {{ troca.nomePlano }} ({{ troca.periodicidade.nome.toLowerCase() }})
+                                em {{ troca.data | date }}: {{ troca.valor | currency: 'BRL' }}.
+                            }
+                        </span>
+                        <button matButton type="button" (click)="desfazerTroca()" [disabled]="processando()">
+                            {{ cancelamentoAgendado() ? 'Manter plano' : 'Desfazer' }}
+                        </button>
+                    </div>
+                }
+            </article>
+
+            <!-- ===== uso do plano no mes (RN17) ===== -->
+            <article class="bloco uso">
+                <header class="bloco-cabecalho">
+                    <h2 class="bloco-titulo">Uso do plano neste mês</h2>
+                </header>
+                @if (recursos(); as r) {
+                    <div class="limite">
+                        <div class="limite-linha">
+                            <span>Transações</span>
+                            <strong class="num">{{ r.transacoesNoMes }} <small>de {{ r.limiteTransacoes | number }}</small></strong>
+                        </div>
+                        @let usoT = uso(r.transacoesNoMes, r.limiteTransacoes);
+                        <div class="progresso" [class.progresso-alerta]="usoT >= 80 && usoT < 100" [class.progresso-erro]="usoT >= 100"
+                            role="progressbar" aria-label="Transações usadas no mês" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="usoT">
+                            <span class="progresso-barra" [style.width.%]="usoT"></span>
+                        </div>
+                    </div>
+                    <div class="limite">
+                        <div class="limite-linha">
+                            <span>Metas</span>
+                            <strong class="num">{{ r.metasNoMes }} <small>de {{ r.limiteMetas | number }}</small></strong>
+                        </div>
+                        @let usoM = uso(r.metasNoMes, r.limiteMetas);
+                        <div class="progresso" [class.progresso-alerta]="usoM >= 80 && usoM < 100" [class.progresso-erro]="usoM >= 100"
+                            role="progressbar" aria-label="Metas usadas no mês" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="usoM">
+                            <span class="progresso-barra" [style.width.%]="usoM"></span>
+                        </div>
+                    </div>
+                    <ul class="modulos">
+                        @for (m of modulos(); track m.nome) {
+                            <li [class.bloqueado]="!m.liberado">
+                                <mat-icon aria-hidden="true">{{ m.liberado ? 'check_circle' : 'cancel' }}</mat-icon>
+                                <span>{{ m.nome }}</span>
+                                <span class="visualmente-oculto">{{ m.liberado ? 'incluído' : 'não incluído' }}</span>
+                            </li>
+                        }
+                    </ul>
+                } @else {
+                    <p class="secundario">Não foi possível carregar o uso do plano.</p>
+                }
+            </article>
+
+            <!-- ===== historico de pagamentos ===== -->
+            <article class="bloco pagamentos">
+                <header class="bloco-cabecalho">
+                    <div>
+                        <h2 class="bloco-titulo">Histórico de pagamentos</h2>
+                        <p class="secundario">Cobranças da assinatura, da mais recente para a mais antiga</p>
+                    </div>
+                </header>
+                <div class="data-card">
+                    <div class="table-scroll">
+                        <table mat-table [dataSource]="pagamentos()">
+                            <ng-container matColumnDef="data">
+                                <th mat-header-cell *matHeaderCellDef>Data</th>
+                                <td mat-cell *matCellDef="let p" class="num">{{ p.dataPagamento | date }}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="plano">
+                                <th mat-header-cell *matHeaderCellDef class="col-principal">Plano</th>
+                                <td mat-cell *matCellDef="let p" class="col-principal">
+                                    <strong>{{ p.nomePlano }}</strong><span class="secundario"> · {{ p.periodicidade?.nome }}</span>
+                                    @if (p.codigoCupom) { <span class="codigo cupom">{{ p.codigoCupom }}</span> }
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="forma">
+                                <th mat-header-cell *matHeaderCellDef>Forma</th>
+                                <td mat-cell *matCellDef="let p">{{ p.formaPagamento?.nome }}</td>
+                            </ng-container>
+                            <ng-container matColumnDef="valor">
+                                <th mat-header-cell *matHeaderCellDef class="col-num">Valor</th>
+                                <td mat-cell *matCellDef="let p" class="col-num">
+                                    {{ p.valor | currency: 'BRL' }}
+                                    @if (p.valorDesconto > 0) { <span class="secundario desconto">−{{ p.valorDesconto | currency: 'BRL' }}</span> }
+                                </td>
+                            </ng-container>
+                            <ng-container matColumnDef="situacao">
+                                <th mat-header-cell *matHeaderCellDef>Situação</th>
+                                <td mat-cell *matCellDef="let p"><span [class]="tomPagamento(p.status?.id)">{{ p.status?.nome }}</span></td>
+                            </ng-container>
+
+                            <tr mat-header-row *matHeaderRowDef="colunasPagamento"></tr>
+                            <tr mat-row *matRowDef="let row; columns: colunasPagamento"></tr>
+                            <tr class="mat-row" *matNoDataRow>
+                                <td class="mat-cell" [attr.colspan]="colunasPagamento.length">
+                                    <div class="estado-vazio">
+                                        @if (carregandoPagamentos()) {
+                                            <mat-progress-spinner mode="indeterminate" diameter="28" aria-label="Carregando pagamentos" />
+                                        } @else {
+                                            <mat-icon aria-hidden="true">receipt_long</mat-icon>
+                                            <span>Nenhum pagamento ainda. No plano Gratuito não há cobranças.</span>
+                                        }
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                    </div>
+                    @if (totalPagamentos() > tamanhoPagina()) {
+                        <mat-paginator [length]="totalPagamentos()" [pageIndex]="paginaPagamentos()" [pageSize]="tamanhoPagina()"
+                            [pageSizeOptions]="[5, 10, 20]" (page)="mudarPagina($event)" />
+                    }
+                </div>
+            </article>
+        </div>
+    }
+</section>

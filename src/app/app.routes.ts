@@ -98,6 +98,9 @@ export const routes: Routes = [
             {path: 'irpf', title: 'Simulador de IRPF',
                 loadComponent: () => import('./components/irpf/simulador-irpf/simulador-irpf').then((m) => m.SimuladorIrpf)},
 
+            {path: 'minha-assinatura', title: 'Minha assinatura',
+                loadComponent: () => import('./components/assinatura/minha-assinatura/minha-assinatura').then((m) => m.MinhaAssinatura)},
+
             {path: 'contatos', component: ContatoList, title: 'Lista de Contatos'},
             {path: 'contatos/new', component: ContatoForm, title: 'Novo Contato'},
             {path: 'contatos/edit/:id', component: ContatoForm, title: 'Editar Contato',

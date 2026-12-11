@@ -81,3 +81,17 @@ export interface TrocaPlanoResultado {
   valorProximaCobranca: number;
   assinatura: Assinatura;
 }
+
+// GET /minha-assinatura: a assinatura do usuario logado, sem os campos internos do admin
+// (observacao e simulacao de recusa)
+export type MinhaAssinatura = Omit<Assinatura, 'observacao' | 'simularRecusa'>;
+
+// Resultado da troca feita pelo proprio usuario: a assinatura vem sem os campos do admin
+export type MinhaTrocaResultado = Omit<TrocaPlanoResultado, 'assinatura'> & { assinatura: MinhaAssinatura };
+
+// GET /minha-assinatura/cupons/{codigo}?idPlano=: cupom valido para o plano escolhido
+export interface CupomValidado {
+  id: number;
+  codigo: string;
+  percentualDesconto: number;
+}
