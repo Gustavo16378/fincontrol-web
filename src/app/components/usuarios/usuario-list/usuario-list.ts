@@ -23,10 +23,11 @@ import { PlanoService } from '../../../services/plano.service';
 import { FiltroUsuario, UsuarioService } from '../../../services/usuario.service';
 import { hojeIso } from '../../../utils/data';
 import { formatarDocumento } from '../../../utils/documento';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 // Somente leitura + ativar/desativar: os usuarios serao criados pelo Keycloak
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     DecimalPipe,
     FormsModule,

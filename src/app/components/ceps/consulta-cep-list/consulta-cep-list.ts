@@ -19,10 +19,11 @@ import {
 } from '../../../models/endereco-cliente.model';
 import { CepAdminService } from '../../../services/cep-admin.service';
 import { paraDataIso } from '../../../utils/data';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 // Log das buscas de CEP do cadastro de clientes (uma linha por fonte consultada). So leitura.
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     FormsModule,
     RouterLink,

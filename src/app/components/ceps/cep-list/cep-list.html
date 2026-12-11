@@ -48,8 +48,8 @@
         <mat-button-toggle value="divergentes">Divergentes</mat-button-toggle>
     </mat-button-toggle-group>
 
-    <div class="filters">
-        <mat-form-field appearance="outline" class="filtro-cep">
+    <app-filtros>
+        <mat-form-field appearance="outline" class="filtro-cep filtro-fixo">
             <mat-label>CEP</mat-label>
             <input #busca matInput [ngModel]="cepFilter" (ngModelChange)="onCepInput($event)" placeholder="Ex.: 77001" inputmode="numeric" />
             @if (cepFilter) {
@@ -91,7 +91,7 @@
                 }
             </mat-select>
         </mat-form-field>
-    </div>
+    </app-filtros>
 
     <div class="data-card" [class.ocupado]="ocupado()">
         <div class="table-scroll">
@@ -99,7 +99,7 @@
 
                 <ng-container matColumnDef="cep">
                     <th mat-header-cell *matHeaderCellDef> CEP </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> <span class="codigo">{{ formatarCep(obj.cep) }}</span> </td>
+                    <td mat-cell data-rotulo="CEP" *matCellDef="let obj" class="num"> <span class="codigo">{{ formatarCep(obj.cep) }}</span> </td>
                 </ng-container>
 
                 <ng-container matColumnDef="endereco">
@@ -112,7 +112,7 @@
 
                 <ng-container matColumnDef="municipio">
                     <th mat-header-cell *matHeaderCellDef> Município </th>
-                    <td mat-cell *matCellDef="let obj" class="municipio"> {{ obj.municipio.nome }} - {{ obj.municipio.estado.sigla }} </td>
+                    <td mat-cell data-rotulo="Município" *matCellDef="let obj" class="municipio"> {{ obj.municipio.nome }} - {{ obj.municipio.estado.sigla }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="origem">
@@ -122,12 +122,12 @@
 
                 <ng-container matColumnDef="situacao">
                     <th mat-header-cell *matHeaderCellDef> Situação </th>
-                    <td mat-cell *matCellDef="let obj"> <span [class]="'tag ' + tomSituacao(obj)">{{ obj.situacao.nome }}</span> </td>
+                    <td mat-cell data-rotulo="Situação" *matCellDef="let obj"> <span [class]="'tag ' + tomSituacao(obj)">{{ obj.situacao.nome }}</span> </td>
                 </ng-container>
 
                 <ng-container matColumnDef="atualizado">
                     <th mat-header-cell *matHeaderCellDef> Atualizado em </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ (obj.dataAlteracao ?? obj.dataCadastro) | date }} </td>
+                    <td mat-cell data-rotulo="Atualizado em" *matCellDef="let obj" class="num"> {{ (obj.dataAlteracao ?? obj.dataCadastro) | date }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="acao">

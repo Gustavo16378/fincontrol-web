@@ -33,7 +33,7 @@
 
                 <ng-container matColumnDef="vigencia">
                     <th mat-header-cell *matHeaderCellDef> Vigência desde </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ obj.vigenciaInicio | date }} </td>
+                    <td mat-cell data-rotulo="Vigência desde" *matCellDef="let obj" class="num"> {{ obj.vigenciaInicio | date }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="faixa">
@@ -51,7 +51,7 @@
 
                 <ng-container matColumnDef="aliquota">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Alíquota </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num aliquota">
+                    <td mat-cell data-rotulo="Alíquota" *matCellDef="let obj" class="col-num col-destaque aliquota">
                         @if (obj.aliquota === 0) {
                             <span class="tag tag-ok">Isento</span>
                         } @else {
@@ -62,7 +62,7 @@
 
                 <ng-container matColumnDef="parcelaDeduzir">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Parcela a deduzir </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num"> R$ {{ obj.parcelaDeduzir | number:'1.2-2' }} </td>
+                    <td mat-cell data-rotulo="Parcela a deduzir" *matCellDef="let obj" class="col-num"> R$ {{ obj.parcelaDeduzir | number:'1.2-2' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="acao">

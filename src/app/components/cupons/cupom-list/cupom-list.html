@@ -42,17 +42,17 @@
 
                 <ng-container matColumnDef="desconto">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Desconto </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num desconto"> {{ obj.percentualDesconto | number:'1.0-2' }}% </td>
+                    <td mat-cell data-rotulo="Desconto" *matCellDef="let obj" class="col-num col-destaque desconto"> {{ obj.percentualDesconto | number:'1.0-2' }}% </td>
                 </ng-container>
 
                 <ng-container matColumnDef="validade">
                     <th mat-header-cell *matHeaderCellDef> Validade </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ obj.validade | date }} </td>
+                    <td mat-cell data-rotulo="Validade" *matCellDef="let obj" class="num"> {{ obj.validade | date }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="situacao">
                     <th mat-header-cell *matHeaderCellDef> Situação </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Situação" *matCellDef="let obj">
                         @switch (situacao(obj)) {
                             @case ('ativo') { <span class="tag tag-ok">Ativo</span> }
                             @case ('expirado') { <span class="tag tag-alerta">Expirado</span> }
@@ -63,13 +63,13 @@
 
                 <ng-container matColumnDef="planos">
                     <th mat-header-cell *matHeaderCellDef> Planos </th>
-                    <td mat-cell *matCellDef="let obj" [class.secundario]="obj.planos.length === 0"> {{ planosDoCupom(obj) }} </td>
+                    <td mat-cell data-rotulo="Planos" *matCellDef="let obj" [class.secundario]="obj.planos.length === 0"> {{ planosDoCupom(obj) }} </td>
                 </ng-container>
 
                 <!-- uso = adesao de uma assinatura (conta para o limite) -->
                 <ng-container matColumnDef="usos">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Usos </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num num">
+                    <td mat-cell data-rotulo="Usos" *matCellDef="let obj" class="col-num num">
                         {{ obj.usos }}<span class="secundario"> / {{ obj.limiteUsos ?? '∞' }}</span>
                         @if (cupomEsgotado(obj)) {
                             <div><span class="tag tag-alerta">Esgotado</span></div>
@@ -80,7 +80,7 @@
                 <!-- dos pagamentos aprovados (estornados nao contam) -->
                 <ng-container matColumnDef="concedido">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Desconto concedido </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num num">
+                    <td mat-cell data-rotulo="Desconto concedido" *matCellDef="let obj" class="col-num num">
                         R$ {{ obj.descontoConcedido | number:'1.2-2' }}
                         <div class="secundario">{{ obj.pagamentos }} {{ obj.pagamentos === 1 ? 'pagamento' : 'pagamentos' }}</div>
                     </td>

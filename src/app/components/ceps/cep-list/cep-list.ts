@@ -32,13 +32,14 @@ import { CepAdminService } from '../../../services/cep-admin.service';
 import { ConfirmacaoService } from '../../../services/confirmacao.service';
 import { CepImportacaoDialog } from '../cep-importacao-dialog/cep-importacao-dialog';
 import { CepRevisaoDialog } from '../cep-revisao-dialog/cep-revisao-dialog';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 type Atalho = 'todos' | 'revisar' | 'divergentes';
 
 // Base propria de CEPs de clientes: revisao, verificacao, revalidacao com o ViaCEP, importacao CSV e o
 // interruptor da consulta externa (vale na hora, sem reiniciar o back). Tudo auditado no back.
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     FormsModule,
     RouterLink,

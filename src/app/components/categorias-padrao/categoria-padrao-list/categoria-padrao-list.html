@@ -10,8 +10,8 @@
         </button>
     </header>
 
-    <div class="filters">
-        <mat-form-field appearance="outline" class="filter-nome">
+    <app-filtros>
+        <mat-form-field appearance="outline" class="filter-nome filtro-fixo">
             <mat-label>Filtrar por nome</mat-label>
             <input #busca matInput [ngModel]="nomeFilter" (ngModelChange)="onNomeInput($event)" placeholder="Ex.: Alimentação" />
             <!-- com texto, a lupa vira um X que limpa a busca (passa pelo mesmo debounce da digitacao) -->
@@ -34,7 +34,7 @@
                 }
             </mat-select>
         </mat-form-field>
-    </div>
+    </app-filtros>
 
     <div class="data-card">
         <div class="table-scroll">
@@ -57,7 +57,7 @@
 
                 <ng-container matColumnDef="cor">
                     <th mat-header-cell *matHeaderCellDef> Cor </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Cor" *matCellDef="let obj">
                         @if (obj.cor) {
                             <span class="cor"><span class="cor-ponto" [style.background-color]="obj.cor"></span>{{ obj.cor }}</span>
                         } @else {
@@ -68,7 +68,7 @@
 
                 <ng-container matColumnDef="situacao">
                     <th mat-header-cell *matHeaderCellDef> Situação </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Situação" *matCellDef="let obj">
                         @if (obj.arquivada) {
                             <span class="tag">Arquivada</span>
                         } @else {

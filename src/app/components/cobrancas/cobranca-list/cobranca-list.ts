@@ -26,11 +26,12 @@ import { CobrancaService } from '../../../services/cobranca.service';
 import { deDataIso, paraDataIso } from '../../../utils/data';
 import { ExecucaoDetalheDialog } from '../execucao-detalhe-dialog/execucao-detalhe-dialog';
 import { RodarCobrancaDialog } from '../rodar-cobranca-dialog/rodar-cobranca-dialog';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 // Cobranca das assinaturas: "a de ontem rodou direito?", dias em que a automatica nao rodou,
 // historico de execucoes (falhas em destaque) e o disparo manual ("cobrar ate" uma data).
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     DecimalPipe,
     FormsModule,

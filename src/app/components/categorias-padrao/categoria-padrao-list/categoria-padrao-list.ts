@@ -16,9 +16,10 @@ import { CategoriaPadrao } from '../../../models/categoria-padrao.model';
 import { TIPOS_TRANSACAO, TipoTransacao } from '../../../models/tipo-transacao';
 import { PagedResponse } from '../../../services/categoria.service';
 import { CategoriaPadraoService } from '../../../services/categoria-padrao.service';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 @Component({
-  imports: [
+  imports: [Filtros, 
     FormsModule,
     MatTableModule,
     MatInputModule,

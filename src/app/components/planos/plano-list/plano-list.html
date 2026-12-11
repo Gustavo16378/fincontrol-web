@@ -43,7 +43,7 @@
 
                 <ng-container matColumnDef="imagem">
                     <th mat-header-cell *matHeaderCellDef> Imagem </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Imagem" *matCellDef="let obj">
                         <app-plano-imagem class="miniatura" [plano]="obj" />
                     </td>
                 </ng-container>
@@ -55,17 +55,17 @@
 
                 <ng-container matColumnDef="precoMensal">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Mensal </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num"> R$ {{ obj.precoMensal | number:'1.2-2' }} </td>
+                    <td mat-cell data-rotulo="Mensal" *matCellDef="let obj" class="col-num col-destaque"> R$ {{ obj.precoMensal | number:'1.2-2' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="precoAnual">
                     <th mat-header-cell *matHeaderCellDef class="col-num"> Anual </th>
-                    <td mat-cell *matCellDef="let obj" class="col-num"> R$ {{ obj.precoAnual | number:'1.2-2' }} </td>
+                    <td mat-cell data-rotulo="Anual" *matCellDef="let obj" class="col-num"> R$ {{ obj.precoAnual | number:'1.2-2' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="limites">
                     <th mat-header-cell *matHeaderCellDef> Limites </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Limites" *matCellDef="let obj">
                         <div>{{ obj.limiteTransacoes | number }} {{ obj.limiteTransacoes === 1 ? 'transação' : 'transações' }}</div>
                         <div class="secundario">{{ obj.limiteMetas | number }} {{ obj.limiteMetas === 1 ? 'meta' : 'metas' }}</div>
                     </td>
@@ -73,7 +73,7 @@
 
                 <ng-container matColumnDef="modulos">
                     <th mat-header-cell *matHeaderCellDef> Módulos </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Módulos" *matCellDef="let obj">
                         @for (modulo of modulos(obj); track modulo) {
                             <span class="tag tag-info">{{ modulo }}</span>
                         } @empty {

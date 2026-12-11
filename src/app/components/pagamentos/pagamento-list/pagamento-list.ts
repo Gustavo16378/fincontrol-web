@@ -30,11 +30,12 @@ import { FiltroPagamento, PagamentoService } from '../../../services/pagamento.s
 import { PlanoService } from '../../../services/plano.service';
 import { deDataIso, paraDataIso } from '../../../utils/data';
 import { EstornoDialog } from '../estorno-dialog/estorno-dialog';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 // Pagamentos de todas as assinaturas (relacao do usuario com o FinControl): filtros, totais por
 // situacao e o estorno. O usuario aparece so por nome e e-mail.
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     DecimalPipe,
     FormsModule,

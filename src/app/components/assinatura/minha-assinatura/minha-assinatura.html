@@ -146,7 +146,7 @@
                         <table mat-table [dataSource]="pagamentos()">
                             <ng-container matColumnDef="data">
                                 <th mat-header-cell *matHeaderCellDef>Data</th>
-                                <td mat-cell *matCellDef="let p" class="num">{{ p.dataPagamento | date }}</td>
+                                <td mat-cell data-rotulo="Data" *matCellDef="let p" class="num">{{ p.dataPagamento | date }}</td>
                             </ng-container>
                             <ng-container matColumnDef="plano">
                                 <th mat-header-cell *matHeaderCellDef class="col-principal">Plano</th>
@@ -157,18 +157,18 @@
                             </ng-container>
                             <ng-container matColumnDef="forma">
                                 <th mat-header-cell *matHeaderCellDef>Forma</th>
-                                <td mat-cell *matCellDef="let p">{{ p.formaPagamento?.nome }}</td>
+                                <td mat-cell data-rotulo="Forma" *matCellDef="let p">{{ p.formaPagamento?.nome }}</td>
                             </ng-container>
                             <ng-container matColumnDef="valor">
                                 <th mat-header-cell *matHeaderCellDef class="col-num">Valor</th>
-                                <td mat-cell *matCellDef="let p" class="col-num">
+                                <td mat-cell *matCellDef="let p" class="col-num col-destaque">
                                     {{ p.valor | currency: 'BRL' }}
                                     @if (p.valorDesconto > 0) { <span class="secundario desconto">−{{ p.valorDesconto | currency: 'BRL' }}</span> }
                                 </td>
                             </ng-container>
                             <ng-container matColumnDef="situacao">
                                 <th mat-header-cell *matHeaderCellDef>Situação</th>
-                                <td mat-cell *matCellDef="let p"><span [class]="tomPagamento(p.status?.id)">{{ p.status?.nome }}</span></td>
+                                <td mat-cell data-rotulo="Situação" *matCellDef="let p"><span [class]="tomPagamento(p.status?.id)">{{ p.status?.nome }}</span></td>
                             </ng-container>
 
                             <tr mat-header-row *matHeaderRowDef="colunasPagamento"></tr>

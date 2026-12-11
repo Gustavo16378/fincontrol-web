@@ -8,7 +8,7 @@
         </div>
     </header>
 
-    <div class="filters">
+    <app-filtros>
         <mat-form-field appearance="outline" class="filtro-admin">
             <mat-label>Administrador</mat-label>
             <mat-select [(ngModel)]="idAdmin" (selectionChange)="filtrar()">
@@ -39,7 +39,7 @@
             </mat-select>
         </mat-form-field>
 
-        <mat-form-field appearance="outline" class="filter-nome">
+        <mat-form-field appearance="outline" class="filter-nome filtro-fixo">
             <mat-label>Buscar no alvo</mat-label>
             <input #busca matInput [ngModel]="buscaFilter" (ngModelChange)="onBuscaInput($event)" placeholder="Ex.: Carla ou BLACKFRIDAY" />
             @if (buscaFilter) {
@@ -68,7 +68,7 @@
                 Limpar filtros
             </button>
         }
-    </div>
+    </app-filtros>
 
     @if (idAlvo) {
         <p class="callout callout-neutro" role="note">
@@ -83,12 +83,12 @@
 
                 <ng-container matColumnDef="dataHora">
                     <th mat-header-cell *matHeaderCellDef> Quando </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ obj.dataHora | date:'dd/MM/yyyy HH:mm' }} </td>
+                    <td mat-cell data-rotulo="Quando" *matCellDef="let obj" class="num"> {{ obj.dataHora | date:'dd/MM/yyyy HH:mm' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="admin">
                     <th mat-header-cell *matHeaderCellDef> Administrador </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Administrador" *matCellDef="let obj">
                         <div class="admin-nome">{{ obj.adminNome }}</div>
                         @if (obj.adminEmail) {
                             <div class="secundario">{{ obj.adminEmail }}</div>
@@ -117,7 +117,7 @@
 
                 <ng-container matColumnDef="alteracoes">
                     <th mat-header-cell *matHeaderCellDef> Campos alterados </th>
-                    <td mat-cell *matCellDef="let obj" class="secundario"> {{ resumoAlteracoes(obj) }} </td>
+                    <td mat-cell data-rotulo="Campos alterados" *matCellDef="let obj" class="secundario"> {{ resumoAlteracoes(obj) }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="acao">

@@ -17,11 +17,12 @@ import { EventoAuditoria, FiltroAuditoria, FiltrosAuditoria } from '../../../mod
 import { AuditoriaService } from '../../../services/auditoria.service';
 import { paraDataIso } from '../../../utils/data';
 import { AuditoriaDetalheDialog } from '../auditoria-detalhe-dialog/auditoria-detalhe-dialog';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 // Quem fez o que e quando na area administrativa. Somente leitura: nenhum botao altera ou apaga.
 // Aceita filtros pela URL (?idTipoAlvo=1&idAlvo=4) para abrir ja no historico de um alvo.
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     FormsModule,
     MatButtonModule,

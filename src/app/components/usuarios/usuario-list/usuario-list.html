@@ -17,8 +17,8 @@
         </div>
     </header>
 
-    <div class="filters">
-        <mat-form-field appearance="outline" class="filter-nome">
+    <app-filtros>
+        <mat-form-field appearance="outline" class="filter-nome filtro-fixo">
             <mat-label>Buscar por nome ou e-mail</mat-label>
             <input #busca matInput [ngModel]="buscaFilter" (ngModelChange)="onBuscaInput($event)" placeholder="Ex.: maria ou @empresa.com" />
             <!-- com texto, a lupa vira um X que limpa a busca (passa pelo mesmo debounce da digitacao) -->
@@ -56,7 +56,7 @@
                 matTooltip="Cliente sem documento, perfil fiscal ou endereço">Cadastro incompleto</mat-checkbox>
             <mat-checkbox [(ngModel)]="agendamentoFilter" (change)="onPlanoChange()">Troca ou cancelamento agendado</mat-checkbox>
         </div>
-    </div>
+    </app-filtros>
 
     <div class="data-card">
         <div class="table-scroll">
@@ -81,12 +81,12 @@
 
                 <ng-container matColumnDef="documento">
                     <th mat-header-cell *matHeaderCellDef> CPF / CNPJ </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ obj.documento ? formatarDocumento(obj.documento) : '—' }} </td>
+                    <td mat-cell data-rotulo="CPF / CNPJ" *matCellDef="let obj" class="num"> {{ obj.documento ? formatarDocumento(obj.documento) : '—' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="perfil">
                     <th mat-header-cell *matHeaderCellDef> Perfil fiscal </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Perfil fiscal" *matCellDef="let obj">
                         @if (obj.perfilFiscal) {
                             <span class="tag">{{ obj.perfilFiscal.nome }}</span>
                         } @else {
@@ -100,7 +100,7 @@
 
                 <ng-container matColumnDef="plano">
                     <th mat-header-cell *matHeaderCellDef> Plano </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Plano" *matCellDef="let obj">
                         @if (obj.assinatura; as assinatura) {
                             <div class="plano">{{ assinatura.nomePlano }}</div>
                             <div class="secundario">{{ assinatura.periodicidade.nome }}</div>
@@ -118,7 +118,7 @@
 
                 <ng-container matColumnDef="cobranca">
                     <th mat-header-cell *matHeaderCellDef> Próxima cobrança </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Próxima cobrança" *matCellDef="let obj">
                         @if (obj.assinatura?.dataProximaCobranca) {
                             <div class="num">{{ obj.assinatura.dataProximaCobranca | date }}</div>
                             <div class="secundario num">R$ {{ obj.assinatura.valor | number:'1.2-2' }}</div>
@@ -130,7 +130,7 @@
 
                 <ng-container matColumnDef="ativo">
                     <th mat-header-cell *matHeaderCellDef> Ações </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell *matCellDef="let obj" class="col-acoes">
                         <button mat-icon-button class="icone-acao" routerLink="/usuarios/edit/{{ obj.id }}"
                             aria-label="Editar" matTooltip="Editar">
                             <mat-icon>edit</mat-icon>

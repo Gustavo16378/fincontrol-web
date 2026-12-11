@@ -15,9 +15,10 @@ import { Categoria } from '../../../models/categoria.model';
 import { Transacao } from '../../../models/transacao.model';
 import { CategoriaService, PagedResponse } from '../../../services/categoria.service';
 import { TransacaoService } from '../../../services/transacao.service';
+import { Filtros } from '../../compartilhado/filtros/filtros';
 
 @Component({
-  imports: [
+  imports: [Filtros, 
     DatePipe,
     DecimalPipe,
     FormsModule,

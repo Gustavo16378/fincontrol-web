@@ -10,8 +10,8 @@
         </a>
     </header>
 
-    <div class="filters">
-        <mat-form-field appearance="outline" class="filtro-cep">
+    <app-filtros>
+        <mat-form-field appearance="outline" class="filtro-cep filtro-fixo">
             <mat-label>CEP</mat-label>
             <input #busca matInput [ngModel]="cepFilter" (ngModelChange)="onCepInput($event)" placeholder="Ex.: 77060" inputmode="numeric" />
             @if (cepFilter) {
@@ -53,14 +53,14 @@
             <mat-datepicker-toggle matIconSuffix [for]="periodo" />
             <mat-date-range-picker #periodo />
         </mat-form-field>
-    </div>
+    </app-filtros>
 
     <div class="data-card">
         <div class="table-scroll">
             <table mat-table [dataSource]="dataSource">
                 <ng-container matColumnDef="dataHora">
                     <th mat-header-cell *matHeaderCellDef> Quando </th>
-                    <td mat-cell *matCellDef="let obj" class="num"> {{ obj.dataHora | date:'dd/MM/yyyy HH:mm:ss' }} </td>
+                    <td mat-cell data-rotulo="Quando" *matCellDef="let obj" class="num"> {{ obj.dataHora | date:'dd/MM/yyyy HH:mm:ss' }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="cep">
@@ -70,12 +70,12 @@
 
                 <ng-container matColumnDef="fonte">
                     <th mat-header-cell *matHeaderCellDef> Fonte </th>
-                    <td mat-cell *matCellDef="let obj"> {{ obj.fonte.nome }} </td>
+                    <td mat-cell data-rotulo="Fonte" *matCellDef="let obj"> {{ obj.fonte.nome }} </td>
                 </ng-container>
 
                 <ng-container matColumnDef="resultado">
                     <th mat-header-cell *matHeaderCellDef> Resultado </th>
-                    <td mat-cell *matCellDef="let obj"> <span [class]="tomResultado(obj)">{{ obj.resultado.nome }}</span> </td>
+                    <td mat-cell data-rotulo="Resultado" *matCellDef="let obj"> <span [class]="tomResultado(obj)">{{ obj.resultado.nome }}</span> </td>
                 </ng-container>
 
                 <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>

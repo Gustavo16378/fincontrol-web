@@ -31,7 +31,7 @@
 
                 <ng-container matColumnDef="cor">
                     <th mat-header-cell *matHeaderCellDef> Cor </th>
-                    <td mat-cell *matCellDef="let obj">
+                    <td mat-cell data-rotulo="Cor" *matCellDef="let obj">
                         <span class="cor"><span class="cor-ponto" [style.background-color]="obj.cor"></span>{{ obj.cor }}</span>
                     </td>
                 </ng-container>
