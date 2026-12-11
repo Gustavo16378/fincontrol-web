@@ -1,0 +1,210 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <a routerLink="/planos/catalogo" class="link-voltar"><mat-icon aria-hidden="true">arrow_back</mat-icon> Catálogo de planos</a>
+            <h1 class="page-title">Assinar o plano {{ plano.nome }}</h1>
+            @if (assinatura(); as a) {
+                <p class="page-subtitle">Hoje você está no plano <strong>{{ a.nomePlano }}</strong></p>
+            }
+        </div>
+    </header>
+
+    <div class="layout">
+        <mat-stepper linear class="bloco passos" [orientation]="vertical() ? 'vertical' : 'horizontal'" aria-label="Etapas da assinatura">
+            <!-- ===== 1. resumo ===== -->
+            <mat-step label="Resumo" [completed]="!!previa()?.resultado" [editable]="!resultado()">
+                <div class="passo">
+                    <h2 class="titulo-passo">Como você quer pagar?</h2>
+                    <div class="periodos" role="radiogroup" aria-label="Periodicidade">
+                        <button type="button" class="escolha periodo" role="radio" [attr.aria-checked]="periodicidade() === MENSAL"
+                            [class.escolhida]="periodicidade() === MENSAL" (click)="escolherPeriodicidade(MENSAL)">
+                            <span class="label-caps">Mensal</span>
+                            <strong>{{ plano.precoMensal | currency: 'BRL' }}<small>/mês</small></strong>
+                            <span class="secundario">Sem fidelidade</span>
+                        </button>
+                        <button type="button" class="escolha periodo" role="radio" [attr.aria-checked]="periodicidade() === ANUAL"
+                            [class.escolhida]="periodicidade() === ANUAL" (click)="escolherPeriodicidade(ANUAL)">
+                            <span class="label-caps">Anual</span>
+                            <strong>{{ plano.precoAnual | currency: 'BRL' }}<small>/ano</small></strong>
+                            <span class="secundario">{{ plano.precoAnual / 12 | currency: 'BRL' }} por mês</span>
+                            @if (economia > 0) {
+                                <span class="selo-economia">Economize {{ economia | number: '1.0-0' }}%</span>
+                            }
+                        </button>
+                    </div>
+
+                    <h2 class="titulo-passo">Cupom de desconto</h2>
+                    @if (cupom(); as c) {
+                        <div class="cupom-aplicado">
+                            <mat-icon aria-hidden="true">sell</mat-icon>
+                            <span><strong class="codigo">{{ c.codigo }}</strong> aplicado: −{{ c.percentualDesconto | number: '1.0-2' }}%</span>
+                            <button matButton type="button" (click)="removerCupom()">Remover</button>
+                        </div>
+                    } @else {
+                        <form class="cupom" (ngSubmit)="aplicarCupom()">
+                            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+                                <mat-label>Código do cupom</mat-label>
+                                <input matInput [formControl]="codigoCupom" placeholder="Ex.: BEMVINDO10" autocomplete="off" />
+                                @if (erroCupom(); as e) { <mat-hint class="erro-cupom">{{ e }}</mat-hint> }
+                            </mat-form-field>
+                            <button matButton="outlined" type="submit" [disabled]="validandoCupom() || !codigoCupom.value.trim()">
+                                {{ validandoCupom() ? 'Validando…' : 'Aplicar' }}
+                            </button>
+                        </form>
+                    }
+
+                    <h2 class="titulo-passo">O que acontece com a sua assinatura</h2>
+                    <div class="previa" aria-live="polite" [class.atualizando]="calculando()">
+                        @if (previa(); as p) {
+                            @if (p.resultado; as r) {
+                                @switch (r.efeito.id) {
+                                    @case (EFEITO_IMEDIATO) {
+                                        <p class="efeito efeito-agora"><mat-icon aria-hidden="true">bolt</mat-icon> Vale agora</p>
+                                        @if (r.valorCobradoAgora > 0) {
+                                            <p>Você paga <strong>{{ r.valorCobradoAgora | currency: 'BRL' }}</strong> hoje e já usa o {{ plano.nome }}.</p>
+                                        } @else if (r.credito > 0) {
+                                            <p>Nada é cobrado hoje: o crédito de <strong>{{ r.credito | currency: 'BRL' }}</strong> que sobra do plano atual
+                                                cobre {{ r.diasCobertos }} {{ r.diasCobertos === 1 ? 'dia' : 'dias' }} do novo plano.</p>
+                                        } @else {
+                                            <p>Nada é cobrado hoje.</p>
+                                        }
+                                        @if (r.dataProximaCobranca) {
+                                            <p class="secundario">Próxima cobrança em {{ r.dataProximaCobranca | date }}: {{ r.valorProximaCobranca | currency: 'BRL' }}.</p>
+                                        }
+                                    }
+                                    @case (EFEITO_AGENDADO) {
+                                        <p class="efeito efeito-agendado"><mat-icon aria-hidden="true">schedule</mat-icon> Fica agendada</p>
+                                        <p>O {{ plano.nome }} começa em <strong>{{ r.dataProximaCobranca | date }}</strong>, na sua próxima cobrança
+                                            ({{ r.valorProximaCobranca | currency: 'BRL' }}). Até lá, você continua com os recursos do plano atual.</p>
+                                    }
+                                    @case (EFEITO_DESFAZ) {
+                                        <p class="efeito"><mat-icon aria-hidden="true">undo</mat-icon> Você já está neste plano</p>
+                                        <p>A troca que estava agendada será desfeita.</p>
+                                    }
+                                }
+                            } @else {
+                                <p class="efeito efeito-erro"><mat-icon aria-hidden="true">info</mat-icon> {{ p.erro }}</p>
+                            }
+                        } @else {
+                            <p class="secundario calculando"><mat-progress-spinner mode="indeterminate" diameter="18" aria-hidden="true" /> Calculando…</p>
+                        }
+                    </div>
+
+                    <div class="navegacao">
+                        <a matButton="outlined" routerLink="/planos/catalogo">Cancelar</a>
+                        <button matButton="filled" type="button" (click)="irParaPagamento()" [disabled]="!previa()?.resultado || calculando()">
+                            Continuar
+                            <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                        </button>
+                    </div>
+                </div>
+            </mat-step>
+
+            <!-- ===== 2. pagamento (simulado) ===== -->
+            <mat-step label="Pagamento" [completed]="!!resultado()" [editable]="!resultado()">
+                <div class="passo">
+                    @if (semCusto() || cobradoAgora() === 0) {
+                        <div class="nada-a-pagar">
+                            <mat-icon aria-hidden="true">{{ semCusto() ? 'redeem' : 'event_available' }}</mat-icon>
+                            <div>
+                                <strong>Nada a pagar hoje</strong>
+                                <p class="secundario">
+                                    @if (semCusto()) {
+                                        Este plano não tem custo com as opções escolhidas.
+                                    } @else {
+                                        Escolha como quer pagar as próximas cobranças.
+                                    }
+                                </p>
+                            </div>
+                        </div>
+                    }
+                    @if (!semCusto()) {
+                        <app-pagamento-simulado [(forma)]="forma" [valor]="cobradoAgora() > 0 ? cobradoAgora() : precoFinal()" [referencia]="referencia()" />
+                    }
+
+                    @if (erroConfirmacao(); as e) {
+                        <p class="callout callout-erro" role="alert"><mat-icon aria-hidden="true">error</mat-icon><span>{{ e }}</span></p>
+                    }
+
+                    <div class="navegacao">
+                        <button matButton="outlined" type="button" matStepperPrevious [disabled]="confirmando()">
+                            <mat-icon>arrow_back</mat-icon>
+                            Voltar
+                        </button>
+                        <button matButton="filled" type="button" (click)="confirmar()" [disabled]="confirmando()">
+                            @if (confirmando()) {
+                                <mat-progress-spinner mode="indeterminate" diameter="18" aria-label="Processando" class="girando" />
+                                Processando…
+                            } @else {
+                                {{ rotuloConfirmar() }}
+                                @if (cobradoAgora() > 0) { · {{ cobradoAgora() | currency: 'BRL' }} }
+                            }
+                        </button>
+                    </div>
+                </div>
+            </mat-step>
+
+            <!-- ===== 3. confirmacao ===== -->
+            <mat-step label="Confirmação">
+                @if (resultado(); as r) {
+                    <div class="passo confirmacao" role="status">
+                        @if (pagamentoRecusado()) {
+                            <span class="selo-resultado erro" aria-hidden="true"><mat-icon>credit_card_off</mat-icon></span>
+                            <h2>Pagamento recusado</h2>
+                            <p>A troca foi registrada, mas a cobrança foi recusada na simulação. Uma nova tentativa é feita automaticamente.</p>
+                        } @else if (r.efeito.id === EFEITO_AGENDADO) {
+                            <span class="selo-resultado agendado" aria-hidden="true"><mat-icon>event_available</mat-icon></span>
+                            <h2>Troca agendada</h2>
+                            <p>O plano <strong>{{ plano.nome }}</strong> começa em <strong>{{ r.dataProximaCobranca | date }}</strong>. Até lá, nada muda.</p>
+                        } @else {
+                            <span class="selo-resultado" aria-hidden="true"><mat-icon>check</mat-icon></span>
+                            <h2>Assinatura confirmada!</h2>
+                            <p>Agora você está no plano <strong>{{ r.assinatura.nomePlano }}</strong>.</p>
+                        }
+
+                        <dl class="dados">
+                            <div><dt>Plano</dt><dd>{{ r.assinatura.nomePlano }} · {{ r.assinatura.periodicidade.nome }}</dd></div>
+                            <div><dt>Cobrado hoje</dt><dd>{{ r.valorCobradoAgora | currency: 'BRL' }}</dd></div>
+                            <div><dt>Próxima cobrança</dt><dd>{{ r.dataProximaCobranca ? (r.dataProximaCobranca | date) : 'Sem cobrança' }}</dd></div>
+                            <div><dt>Forma de pagamento</dt><dd>{{ r.assinatura.formaPagamento.nome }}</dd></div>
+                        </dl>
+
+                        <div class="navegacao centro">
+                            <a matButton="outlined" routerLink="/inicio">Ir para o início</a>
+                            <a matButton="filled" routerLink="/minha-assinatura">
+                                <mat-icon>workspace_premium</mat-icon>
+                                Ver minha assinatura
+                            </a>
+                        </div>
+                    </div>
+                }
+            </mat-step>
+        </mat-stepper>
+
+        <!-- ===== resumo do pedido ===== -->
+        <aside class="bloco resumo" aria-label="Resumo do pedido">
+            <span class="label-caps">Seu pedido</span>
+            <h2 class="resumo-plano">{{ plano.nome }}</h2>
+            <ul class="recursos">
+                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteTransacoes | number }} transações por mês</li>
+                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteMetas | number }} metas por mês</li>
+                @for (m of modulos; track m) {
+                    <li><mat-icon aria-hidden="true">check</mat-icon> Módulo {{ m }}</li>
+                }
+            </ul>
+            <dl class="contas">
+                <div><dt>{{ periodicidade() === ANUAL ? 'Plano anual' : 'Plano mensal' }}</dt><dd>{{ precoBase() | currency: 'BRL' }}</dd></div>
+                @if (cupom(); as c) {
+                    <div class="desconto"><dt>Cupom {{ c.codigo }}</dt><dd>− {{ precoBase() - precoFinal() | currency: 'BRL' }}</dd></div>
+                }
+                @if (previa()?.resultado; as r) {
+                    @if (r.credito > 0) {
+                        <div><dt>Crédito do plano atual</dt><dd>{{ r.credito | currency: 'BRL' }}</dd></div>
+                    }
+                }
+                <div class="total"><dt>Total hoje</dt><dd>{{ cobradoAgora() | currency: 'BRL' }}</dd></div>
+            </dl>
+            <p class="secundario seguro"><mat-icon aria-hidden="true">lock</mat-icon> Ambiente de demonstração: nenhum pagamento real é feito.</p>
+        </aside>
+    </div>
+</section>

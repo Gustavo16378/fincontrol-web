@@ -1,0 +1,92 @@
+<div class="formas" role="radiogroup" aria-label="Forma de pagamento">
+    @for (f of formas; track f.id) {
+        <button type="button" class="escolha forma" role="radio" [attr.aria-checked]="forma() === f.id" [class.escolhida]="forma() === f.id"
+            (click)="forma.set(f.id)">
+            <mat-icon aria-hidden="true">{{ f.icone }}</mat-icon>
+            <span class="forma-texto">
+                <strong>{{ f.nome }}</strong>
+                <small>{{ f.detalhe }}</small>
+            </span>
+            <mat-icon class="marca" aria-hidden="true">{{ forma() === f.id ? 'radio_button_checked' : 'radio_button_unchecked' }}</mat-icon>
+        </button>
+    }
+</div>
+
+<p class="callout callout-alerta aviso">
+    <mat-icon aria-hidden="true">science</mat-icon>
+    <span><strong>Pagamento simulado (ambiente acadêmico).</strong> Nenhum dado de pagamento é enviado: o servidor recebe só a forma escolhida e aprova a cobrança na simulação.</span>
+</p>
+
+@switch (forma()) {
+    @case (FORMA_PIX) {
+        <div class="painel pix">
+            <svg class="qr" viewBox="-2 -2 29 29" role="img" aria-label="QR Code ilustrativo do Pix simulado">
+                <rect x="-2" y="-2" width="29" height="29" fill="#fff" />
+                <path [attr.d]="qr()" fill="currentColor" />
+            </svg>
+            <div class="pix-texto">
+                <strong>Pague {{ valor() | currency: 'BRL' }} com Pix</strong>
+                <ol>
+                    <li>Abra o app do seu banco e escolha Pix copia e cola</li>
+                    <li>Cole o código abaixo e confirme</li>
+                    <li>Volte aqui e clique em confirmar</li>
+                </ol>
+                <div class="codigo-copia">
+                    <code>{{ codigoPix() }}</code>
+                    <button matButton="outlined" type="button" (click)="copiar(codigoPix(), 'Código Pix')">
+                        <mat-icon>content_copy</mat-icon> Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+    @case (FORMA_CARTAO) {
+        <div class="painel cartao">
+            <div class="cartao-previa" aria-hidden="true">
+                <mat-icon class="chip">memory</mat-icon>
+                <span class="cartao-numero">•••• •••• •••• {{ finalCartao() }}</span>
+                <span class="cartao-rodape"><span>{{ nomeCartao() }}</span><span>{{ validadeCartao() }}</span></span>
+            </div>
+            <form class="cartao-campos" [formGroup]="cartao" autocomplete="off">
+                <mat-form-field appearance="outline" class="inteiro">
+                    <mat-label>Número do cartão</mat-label>
+                    <input matInput formControlName="numero" inputmode="numeric" maxlength="19" placeholder="0000 0000 0000 0000" autocomplete="off" />
+                    @if (cartao.controls.numero.touched && cartao.controls.numero.invalid) { <mat-error>Use os 16 dígitos do cartão.</mat-error> }
+                </mat-form-field>
+                <mat-form-field appearance="outline" class="inteiro">
+                    <mat-label>Nome impresso</mat-label>
+                    <input matInput formControlName="nome" autocomplete="off" />
+                    @if (cartao.controls.nome.touched && cartao.controls.nome.invalid) { <mat-error>Informe o nome do cartão.</mat-error> }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>Validade</mat-label>
+                    <input matInput formControlName="validade" placeholder="MM/AA" maxlength="5" autocomplete="off" />
+                    @if (cartao.controls.validade.touched && cartao.controls.validade.invalid) { <mat-error>Use MM/AA.</mat-error> }
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                    <mat-label>CVV</mat-label>
+                    <input matInput formControlName="cvv" inputmode="numeric" maxlength="4" autocomplete="off" />
+                    @if (cartao.controls.cvv.touched && cartao.controls.cvv.invalid) { <mat-error>3 ou 4 dígitos.</mat-error> }
+                </mat-form-field>
+                <button matButton type="button" class="teste inteiro" (click)="usarCartaoDeTeste()">
+                    <mat-icon>auto_fix_high</mat-icon> Preencher com cartão de teste
+                </button>
+            </form>
+        </div>
+    }
+    @case (FORMA_BOLETO) {
+        <div class="painel boleto">
+            <mat-icon class="boleto-icone" aria-hidden="true">receipt_long</mat-icon>
+            <div class="pix-texto">
+                <strong>Boleto de {{ valor() | currency: 'BRL' }}</strong>
+                <span class="secundario">Linha digitável (ilustrativa):</span>
+                <div class="codigo-copia">
+                    <code>{{ linhaBoleto() }}</code>
+                    <button matButton="outlined" type="button" (click)="copiar(linhaBoleto(), 'Linha digitável')">
+                        <mat-icon>content_copy</mat-icon> Copiar
+                    </button>
+                </div>
+            </div>
+        </div>
+    }
+}

@@ -44,6 +44,7 @@ import { Perfil } from './components/perfil/perfil';
 import { PlanoCatalogo } from './components/planos/plano-catalogo/plano-catalogo';
 import { metaResolver } from './resolvers/meta-resolver';
 import { recorrenciaResolver } from './resolvers/recorrencia-resolver';
+import { planoCheckoutResolver } from './resolvers/plano-checkout-resolver';
 
 export const routes: Routes = [
     {path: 'login', component: Login, title: 'Entrar', canActivate: [visitanteGuard]},
@@ -100,6 +101,10 @@ export const routes: Routes = [
 
             {path: 'minha-assinatura', title: 'Minha assinatura',
                 loadComponent: () => import('./components/assinatura/minha-assinatura/minha-assinatura').then((m) => m.MinhaAssinatura)},
+            // checkout do plano escolhido no catalogo (pagamento simulado)
+            {path: 'assinar/:idPlano', title: 'Assinar plano',
+                loadComponent: () => import('./components/assinatura/checkout/checkout').then((m) => m.Checkout),
+                resolve: { item: planoCheckoutResolver }},
 
             {path: 'contatos', component: ContatoList, title: 'Lista de Contatos'},
             {path: 'contatos/new', component: ContatoForm, title: 'Novo Contato'},

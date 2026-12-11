@@ -44,3 +44,16 @@ export function modulosDoPlano(plano: Plano): string[] {
   if (plano.liberaExportacao) modulos.push('Exportação');
   return modulos;
 }
+
+// quanto o plano anual economiza em relacao a 12 mensalidades (0 a 100, uma casa decimal)
+export function economiaAnual(plano: Pick<Plano, 'precoMensal' | 'precoAnual'>): number {
+  const dozeMeses = plano.precoMensal * 12;
+  if (dozeMeses <= 0 || plano.precoAnual >= dozeMeses) return 0;
+  return Math.round((1 - plano.precoAnual / dozeMeses) * 1000) / 10;
+}
+
+// preco com o desconto do cupom, em centavos arredondados
+export function precoComDesconto(preco: number, percentualDesconto: number | null | undefined): number {
+  if (!percentualDesconto) return preco;
+  return Math.round(preco * (100 - percentualDesconto)) / 100;
+}
