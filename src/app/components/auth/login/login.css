@@ -5,7 +5,7 @@
 /* "Esqueci minha senha" alinhado a direita, logo abaixo do campo de senha */
 .link-esqueci {
     align-self: flex-end;
-    margin: -0.5rem 0 0.75rem;
+    margin: -0.25rem 0 1rem;
     font-size: 0.875rem;
 }
 

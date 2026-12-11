@@ -1055,13 +1055,6 @@ textarea.mat-mdc-input-element {
         font-size: 1.5rem;
     }
 
-    /* acoes do cabecalho da pagina ocupam a linha toda, lado a lado */
-    .page-header > :not(div):not(nav),
-    .page-header > .acoes,
-    .page-header > .page-actions {
-        flex: 1 1 auto;
-    }
-
     .filters {
         padding: 0.75rem;
     }
@@ -1111,6 +1104,27 @@ textarea.mat-mdc-input-element {
 
     .filters .filter-nome {
         max-width: none;
+    }
+}
+
+/* tablet: a tabela rola dentro do proprio cartao; o numero da linha sai para sobrar espaco */
+@media (max-width: 900px) {
+    .data-card .mat-column-numero {
+        display: none;
+    }
+
+    .data-card .mat-column-numero + .mat-mdc-cell,
+    .data-card .mat-column-numero + .mat-mdc-header-cell {
+        padding-left: 20px;
+    }
+}
+
+@media (max-width: 640px) {
+    /* acoes do cabecalho da pagina ocupam a linha toda, lado a lado */
+    .page-header > :not(div):not(nav),
+    .page-header > .acoes,
+    .page-header > .page-actions {
+        flex: 1 1 auto;
     }
 }
 
