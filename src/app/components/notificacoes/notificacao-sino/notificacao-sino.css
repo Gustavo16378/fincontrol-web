@@ -18,7 +18,7 @@
 
 .marcar {
     --mat-button-text-container-height: 32px;
-    --mat-button-text-label-text-color: var(--color-accent);
+    --mat-button-text-label-text-color: var(--color-accent-strong);
     font-size: 12px;
 }
 
@@ -120,7 +120,7 @@
 
 .ver-todas {
     justify-content: center;
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
     font-weight: 600;
     text-align: center;
 }

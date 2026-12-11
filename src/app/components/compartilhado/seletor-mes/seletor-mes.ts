@@ -46,7 +46,7 @@ import { mesAtual, nomeDoMes, somarMeses } from '../../../utils/mes';
     .hoje {
       --mat-button-text-container-height: 32px;
       margin-right: 0.25rem;
-      --mat-button-text-label-text-color: var(--color-accent);
+      --mat-button-text-label-text-color: var(--color-accent-strong);
     }
   `,
 })

@@ -39,7 +39,7 @@
 }
 
 .kpi-destaque.negativo .kpi-heroi {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .receita { background: var(--color-success-soft); color: var(--color-success); }
@@ -100,7 +100,7 @@
 
 .link-bloco {
     --mat-button-text-container-height: 32px;
-    --mat-button-text-label-text-color: var(--color-accent);
+    --mat-button-text-label-text-color: var(--color-accent-strong);
 }
 
 .estado-vazio.pequeno {
@@ -215,7 +215,7 @@
     width: 16px;
     height: 16px;
     font-size: 16px;
-    color: var(--color-info);
+    color: var(--color-info-text);
 }
 
 /* ===== carregando ===== */

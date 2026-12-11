@@ -160,7 +160,7 @@
     padding: 3px 10px;
     border-radius: var(--radius-full);
     background: var(--color-info-soft);
-    color: var(--color-info);
+    color: var(--color-info-text);
     font-size: 12px;
     font-weight: 600;
 }
@@ -280,17 +280,17 @@
 
 .evento-assinatura .evento-ponto {
     background: var(--color-info-soft);
-    color: var(--color-info);
+    color: var(--color-info-text);
 }
 
 .evento-pagamento .evento-ponto {
     background: var(--color-accent-soft);
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
 }
 
 .evento-admin .evento-ponto {
     background: var(--color-warning-soft);
-    color: var(--color-warning);
+    color: var(--color-warning-text);
 }
 
 .evento-texto {

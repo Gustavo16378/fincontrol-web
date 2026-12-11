@@ -3,12 +3,12 @@
     padding: 3px 10px;
     border-radius: var(--radius-full);
     background: var(--color-info-soft);
-    color: var(--color-info);
+    color: var(--color-info-text);
     font-size: 12px;
     font-weight: 600;
 }
 
 .desconto {
-    color: var(--color-success);
+    color: var(--color-success-text);
     font-weight: 600;
 }

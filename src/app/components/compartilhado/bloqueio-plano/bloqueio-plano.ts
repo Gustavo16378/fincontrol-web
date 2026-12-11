@@ -50,7 +50,7 @@ import { ROTA_CATALOGO } from '../../../utils/plano-bloqueio';
       margin-bottom: 0.5rem;
       border-radius: 50%;
       background: var(--color-accent-soft);
-      color: var(--color-accent);
+      color: var(--color-accent-strong);
     }
     .icone mat-icon { width: 32px; height: 32px; font-size: 32px; }
     .selo {

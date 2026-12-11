@@ -90,7 +90,7 @@
 }
 
 .abrir {
-    --mat-button-text-label-text-color: var(--color-accent);
+    --mat-button-text-label-text-color: var(--color-accent-strong);
 }
 
 @media (max-width: 600px) {

@@ -13,10 +13,10 @@
 
 /* CEP encontrado / erro da busca de CEP */
 .ok-icon {
-    color: var(--color-success);
+    color: var(--color-success-text);
     padding-right: 12px;
 }
 
 .hint-error {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }

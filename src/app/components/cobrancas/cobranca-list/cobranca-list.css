@@ -26,11 +26,11 @@
 }
 
 .ontem.ok .ontem-icone {
-    color: var(--color-success);
+    color: var(--color-success-text);
 }
 
 .ontem.problema .ontem-icone {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
 }
 
 .ontem-texto {
@@ -68,7 +68,7 @@
 
 /* recusa (simulada) nao e falha da execucao, mas aparece */
 .recusados {
-    color: var(--color-danger);
+    color: var(--color-danger-text);
     font-size: 0.75rem;
     white-space: nowrap;
 }

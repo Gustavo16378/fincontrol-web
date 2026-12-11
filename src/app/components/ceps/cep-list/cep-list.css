@@ -22,11 +22,11 @@
 
 .config-icone {
     flex-shrink: 0;
-    color: var(--color-accent);
+    color: var(--color-accent-strong);
 }
 
 .config.desligada .config-icone {
-    color: var(--color-warning);
+    color: var(--color-warning-text);
 }
 
 .config-texto {
