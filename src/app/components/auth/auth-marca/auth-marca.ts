@@ -41,13 +41,13 @@ function fatias(raio: number): Fatia[] {
     <div class="auth-mensagem">
       <p class="auth-titulo">Cada real no lugar certo.</p>
       <p class="auth-frase">
-        Receitas, despesas e contatos de pessoas físicas, MEIs e microempresas, em um só lugar.
+        Receitas, despesas, metas e contas fixas, com um painel que mostra para onde vai o seu dinheiro.
       </p>
     </div>
 
     <ul class="auth-itens">
       <li><span class="auth-item-icone"><mat-icon>swap_vert</mat-icon></span> Transações separadas entre pessoal e empresa</li>
-      <li><span class="auth-item-icone"><mat-icon>speed</mat-icon></span> Saiba quanto falta para o teto anual do MEI</li>
+      <li><span class="auth-item-icone"><mat-icon>flag</mat-icon></span> Metas que avisam antes de estourar o limite</li>
       <li><span class="auth-item-icone"><mat-icon>autorenew</mat-icon></span> Contas fixas lançadas sozinhas todo mês</li>
     </ul>
 
