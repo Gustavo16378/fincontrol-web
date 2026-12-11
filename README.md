@@ -19,7 +19,7 @@ npx ng serve
 ```
 
 Abra <http://localhost:4200>: sem sessão, o app mostra a tela de login. Entre com
-`admin@fincontrol.com` / `admin12345`. O admin cai no **Painel**.
+`admin@fincontrol.com` / `admin12345`. O admin cai no **Painel** e o cliente (papel `USER`) cai no **Início**.
 
 ## Autenticação
 
@@ -56,6 +56,40 @@ O front fala **só com a API**; é o back-end Quarkus que conversa com o Keycloa
 | Categorias Padrão, Parâmetros Fiscais, Faixas IRPF | cadastros do FinControl |
 | Base de CEPs | revisão, verificação, revalidação com o ViaCEP, importação CSV, interruptor da consulta externa e log de consultas |
 | Auditoria | quem fez o quê e quando, com o "antes e depois" (somente leitura) |
+
+## Área do cliente (menu "Operacional")
+
+Telas do papel `USER`, sempre com os dados do próprio usuário logado.
+
+| Tela | Rota | O que faz |
+|---|---|---|
+| Início | `/inicio` | seletor de mês; receitas, despesas, saldo e projeção de despesas com os dias restantes; evolução de 6 meses (despesas em colunas, receitas na linha); gastos por categoria com a variação contra o mês anterior; metas do mês no semáforo; últimas transações e atalho **Nova transação** (`GET /meu-painel?mes=`) |
+| Transações | `/transacoes` | lançamentos; os gerados por recorrência têm o ícone de recorrência ao lado da descrição |
+| Metas | `/metas` | limite de gasto por categoria de despesa e mês, com barra verde (dentro), amarela (a partir de 80%) ou vermelha (estourada); nova, editar, excluir e **Copiar do mês anterior** |
+| Recorrências | `/recorrencias` | salário, aluguel e contas fixas lançados todo mês no dia escolhido; **Gerar lançamentos pendentes** cria na hora o que já venceu |
+| Simulador IRPF | `/irpf` | renda (ou as receitas do mês), dependentes e outras deduções; mostra o imposto mensal, a alíquota efetiva, a conta passo a passo e a tabela vigente com a faixa aplicada |
+| Minha assinatura | `/minha-assinatura` | plano atual (situação, valor, próxima cobrança, cupom), troca agendada com **Desfazer**, uso do plano no mês (transações e metas), módulos liberados, histórico de pagamentos e **Cancelar plano** |
+| Catálogo de planos | `/planos/catalogo` | cada plano que não é o atual tem o botão **Assinar** |
+| Notificações | `/notificacoes` | lista paginada com o filtro **Só não lidas**; o sino no topo mostra as não lidas |
+
+**Sino de notificações:** fica no topo da área de conteúdo (no celular, no cabeçalho escuro). O número de não
+lidas é atualizado a cada 30 segundos e a cada troca de tela; o menu mostra as 5 mais recentes, **Marcar todas
+como lidas** e **Ver todas**. Clicar numa notificação marca como lida e abre a tela dela.
+
+**Checkout** (`/assinar/:idPlano`, em 3 passos):
+
+1. **Resumo:** periodicidade mensal ou anual (com a economia do anual), cupom validado na API e a prévia da
+   troca calculada pelo back (vale agora ou fica agendada, crédito do plano atual, valor cobrado hoje e próxima
+   cobrança).
+2. **Pagamento (simulado):** Pix com um QR ilustrativo e código copia e cola, cartão com campos de exemplo
+   (botão **Preencher com cartão de teste**) ou boleto com linha digitável ilustrativa. É uma interface de
+   ambiente acadêmico: nenhum dado de pagamento sai do navegador, só o `idFormaPagamento` vai para a API, que
+   aprova (ou recusa, se o admin ligou a simulação de recusa) a cobrança.
+3. **Confirmação:** o resultado da troca e o atalho para **Minha assinatura**.
+
+**Limites do plano:** Recorrências e Simulador IRPF só existem nos planos que liberam esses módulos. Nos outros,
+a tela mostra o estado "Recurso do plano ..." (com os planos que liberam, lidos do catálogo) e o botão **Ver
+planos**. Passar do limite de transações ou de metas do mês mostra a mensagem da API com a ação **Ver planos**.
 
 ## Imagens dos planos e catálogo
 
