@@ -3,6 +3,7 @@ import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { MatButtonModule } from '@angular/material/button';
 import { MatIconModule } from '@angular/material/icon';
+import { MatTooltipModule } from '@angular/material/tooltip';
 import { filter, map, tap } from 'rxjs';
 import { AUTH_HABILITADA } from './auth/auth-config';
 import { Logo } from './components/logo/logo';
@@ -10,7 +11,7 @@ import { NotificacaoSino } from './components/notificacoes/notificacao-sino/noti
 import { AuthService } from './services/auth.service';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, Logo, NotificacaoSino],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, MatTooltipModule, Logo, NotificacaoSino],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
@@ -46,6 +47,10 @@ export class App {
 
   protected alternarMenu(): void {
     this.menuAberto.update((aberto) => !aberto);
+  }
+
+  protected fecharMenu(): void {
+    this.menuAberto.set(false);
   }
 
   protected sair(): void {

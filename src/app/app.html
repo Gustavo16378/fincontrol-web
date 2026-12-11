@@ -1,7 +1,7 @@
 <!-- um unico router-outlet: as telas de acesso so escondem a barra lateral -->
 <div class="shell" [class.sem-menu]="!mostrarMenu()">
     @if (mostrarMenu()) {
-        <aside class="sidebar" [class.aberta]="menuAberto()">
+        <aside class="sidebar" [class.aberta]="menuAberto()" (keydown.escape)="fecharMenu()">
             <div class="marca">
                 <app-logo class="logo" />
                 <div class="marca-texto">
@@ -11,7 +11,7 @@
                             <span class="marca-badge">Admin</span>
                         }
                     </span>
-                    <span class="label-caps marca-sub">{{ auth.isAdmin() ? 'Painel administrativo' : 'Controle financeiro' }}</span>
+                    <span class="marca-sub">{{ auth.isAdmin() ? 'Painel administrativo' : 'Controle financeiro' }}</span>
                 </div>
                 <!-- em telas estreitas a navegacao vira um menu que abre por este botao -->
                 <button mat-icon-button type="button" class="botao-menu" (click)="alternarMenu()"
@@ -98,22 +98,27 @@
 
                 @if (authHabilitada && auth.logado()) {
                     <div class="nav-usuario">
-                        <div class="avatar" aria-hidden="true">{{ iniciais() }}</div>
-                        <div class="nav-usuario-texto">
-                            <span class="nav-nome">{{ auth.nome() }}</span>
-                            <span class="label-caps nav-papel">{{ auth.isAdmin() ? 'Administrador' : 'Usuário' }}</span>
-                        </div>
+                        <!-- o cartao do usuario e o link para o perfil -->
                         <a routerLink="/perfil" routerLinkActive="active" class="link-perfil">
-                            <mat-icon aria-hidden="true">account_circle</mat-icon> Meu perfil
+                            <span class="avatar" aria-hidden="true">{{ iniciais() }}</span>
+                            <span class="nav-usuario-texto">
+                                <span class="nav-nome">{{ auth.nome() }}</span>
+                                <span class="nav-papel">Meu perfil</span>
+                            </span>
                         </a>
-                        <button matButton type="button" class="botao-sair" (click)="sair()">
+                        <button mat-icon-button type="button" class="botao-sair" (click)="sair()" aria-label="Sair"
+                            matTooltip="Sair">
                             <mat-icon>logout</mat-icon>
-                            Sair
                         </button>
                     </div>
                 }
             </nav>
         </aside>
+
+        <!-- fundo escuro atras do menu aberto no celular: tocar fora fecha -->
+        @if (menuAberto()) {
+            <div class="nav-fundo" (click)="fecharMenu()" aria-hidden="true"></div>
+        }
     }
 
     <main class="conteudo">
