@@ -119,3 +119,13 @@ O endereço do **cadastro completo de cliente** (Criar conta e formulário do ad
 npx ng test --watch=false
 npx ng build
 ```
+
+## Deploy (Cloudflare Pages)
+
+- Comando de build: `npm run build:pages` (o `ng build` e depois `scripts/aplicar-api-url.mjs`, que troca o
+  `http://localhost:8080` dos services por `/api` nos arquivos gerados). Pasta de saída: `dist/hello-world/browser`.
+- `functions/api/[[path]].js` é uma Pages Function que repassa `/api/*` para a API (variável `API_ORIGIN` do projeto
+  no Pages) e ajusta o `Path` do cookie de sessão para `/api/auth`. Assim front e API ficam no mesmo site, sem CORS, e o
+  refresh token em cookie `HttpOnly` + `SameSite=Strict` funciona.
+- Variáveis do projeto no Pages: `API_ORIGIN` (endereço da API) e `NODE_VERSION` (o Angular CLI 22 pede Node 22.22.3+;
+  o `.node-version` do repositório já indica a versão).
