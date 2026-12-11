@@ -102,6 +102,15 @@
     }
 
     <main class="conteudo">
+        <!-- barra do topo da area do cliente: o sino de notificacoes (so a role USER tem notificacoes) -->
+        @if (mostrarMenu() && auth.temRoleUser()) {
+            <div class="topo">
+                @if (auth.nome()) {
+                    <span class="saudacao">Olá, <strong>{{ auth.nome() }}</strong></span>
+                }
+                <app-notificacao-sino />
+            </div>
+        }
         <router-outlet />
     </main>
 </div>

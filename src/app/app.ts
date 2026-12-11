@@ -6,10 +6,11 @@ import { MatIconModule } from '@angular/material/icon';
 import { filter, map, tap } from 'rxjs';
 import { AUTH_HABILITADA } from './auth/auth-config';
 import { Logo } from './components/logo/logo';
+import { NotificacaoSino } from './components/notificacoes/notificacao-sino/notificacao-sino';
 import { AuthService } from './services/auth.service';
 
 @Component({
-  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, Logo],
+  imports: [RouterOutlet, RouterLink, RouterLinkActive, MatButtonModule, MatIconModule, Logo, NotificacaoSino],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',

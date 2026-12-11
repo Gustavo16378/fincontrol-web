@@ -10,6 +10,30 @@
     overflow-y: auto;
 }
 
+/* topo da area do cliente: saudacao a esquerda, sino a direita; fica visivel ao rolar */
+.topo {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1rem;
+    padding: 0.5rem 2rem;
+    border-bottom: 1px solid var(--color-divider);
+    background: color-mix(in srgb, var(--color-bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+}
+
+.saudacao {
+    margin-right: auto;
+    color: var(--color-text-secondary);
+}
+
+.saudacao strong {
+    color: var(--color-text-primary);
+}
+
 /* barra escura com degrade: texto claro, item ativo em verde */
 .sidebar {
     display: flex;
@@ -222,5 +246,22 @@
 
     .nav-usuario {
         margin-top: 0;
+    }
+
+    /* o sino sobe para o cabecalho escuro, ao lado do botao de menu */
+    .topo {
+        position: absolute;
+        top: 0.6rem;
+        right: 3.5rem;
+        z-index: 10;
+        padding: 0;
+        border: none;
+        background: none;
+        backdrop-filter: none;
+        --cor-sino: var(--sidebar-text-active);
+    }
+
+    .saudacao {
+        display: none;
     }
 }

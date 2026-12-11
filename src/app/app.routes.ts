@@ -69,6 +69,8 @@ export const routes: Routes = [
             // telas carregadas sob demanda (loadComponent) para o bundle inicial caber no budget
             {path: 'inicio', title: 'Início',
                 loadComponent: () => import('./components/inicio/inicio').then((m) => m.Inicio)},
+            {path: 'notificacoes', title: 'Notificações',
+                loadComponent: () => import('./components/notificacoes/notificacao-list/notificacao-list').then((m) => m.NotificacaoList)},
 
             {path: 'transacoes', component: TransacaoList, title: 'Lista de Transações'},
             {path: 'transacoes/new', component: TransacaoForm, title: 'Nova Transação'},

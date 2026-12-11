@@ -1,0 +1,44 @@
+<button mat-icon-button type="button" class="sino" [matMenuTriggerFor]="menu" (menuOpened)="carregarRecentes()"
+    [attr.aria-label]="total() > 0 ? 'Notificações: ' + total() + ' não lidas' : 'Notificações'"
+    [matBadge]="total() > 9 ? '9+' : total()" [matBadgeHidden]="total() === 0" matBadgeColor="warn">
+    <mat-icon>notifications</mat-icon>
+</button>
+
+<mat-menu #menu="matMenu" xPosition="before" class="menu-notificacoes">
+    <div class="cabecalho" (click)="$event.stopPropagation()" (keydown)="$event.stopPropagation()" role="presentation">
+        <strong>Notificações</strong>
+        @if (total() > 0) {
+            <button matButton type="button" class="marcar" (click)="marcarTodas($event)">Marcar todas como lidas</button>
+        }
+    </div>
+
+    @if (carregando() && recentes().length === 0) {
+        <div class="estado"><mat-progress-spinner mode="indeterminate" diameter="24" aria-label="Carregando" /></div>
+    } @else if (erro()) {
+        <p class="estado">Não foi possível carregar as notificações.</p>
+    } @else {
+        @for (n of recentes(); track n.id) {
+            @let v = visual(n.tipo?.id);
+            <button mat-menu-item type="button" class="item" [class.nao-lida]="!n.lida" (click)="abrir(n)">
+                <span class="item-conteudo">
+                    <span class="icone" [class]="'tom-' + v.tom" aria-hidden="true"><mat-icon>{{ v.icone }}</mat-icon></span>
+                    <span class="texto">
+                        <span class="titulo">{{ n.titulo }}</span>
+                        <span class="mensagem">{{ n.mensagem }}</span>
+                        <span class="quando">{{ tempo(n.dataCadastro) }}</span>
+                    </span>
+                    @if (!n.lida) {
+                        <span class="ponto" role="img" aria-label="Não lida"></span>
+                    }
+                </span>
+            </button>
+        } @empty {
+            <div class="estado vazio">
+                <mat-icon aria-hidden="true">notifications_off</mat-icon>
+                <span>Nada por aqui ainda.</span>
+            </div>
+        }
+    }
+
+    <a mat-menu-item routerLink="/notificacoes" class="ver-todas">Ver todas as notificações</a>
+</mat-menu>

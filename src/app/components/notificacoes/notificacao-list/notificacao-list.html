@@ -1,0 +1,82 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Notificações</h1>
+            <p class="page-subtitle">
+                @if (naoLidas() > 0) {
+                    {{ naoLidas() }} {{ naoLidas() === 1 ? 'não lida' : 'não lidas' }}
+                } @else {
+                    Você está em dia com tudo
+                }
+            </p>
+        </div>
+        <button matButton="outlined" type="button" (click)="marcarTodas()" [disabled]="naoLidas() === 0">
+            <mat-icon>done_all</mat-icon>
+            Marcar todas como lidas
+        </button>
+    </header>
+
+    <div class="filters">
+        <mat-slide-toggle [checked]="somenteNaoLidas()" (change)="filtrar($event.checked)">Só não lidas</mat-slide-toggle>
+        @if (carregando() && itens().length > 0) {
+            <mat-progress-spinner mode="indeterminate" diameter="20" aria-label="Carregando" />
+        }
+    </div>
+
+    <div class="data-card">
+        @if (carregando() && itens().length === 0) {
+            <div class="carregando-tela"><mat-progress-spinner mode="indeterminate" diameter="36" aria-label="Carregando notificações" /></div>
+        } @else if (erro()) {
+            <div class="estado-vazio" role="alert">
+                <mat-icon aria-hidden="true">cloud_off</mat-icon>
+                <strong>Não foi possível carregar as notificações.</strong>
+                <div class="acoes"><button matButton="outlined" type="button" (click)="carregar()">Tentar de novo</button></div>
+            </div>
+        } @else {
+            <ul class="lista" [class.atualizando]="carregando()">
+                @for (n of itens(); track n.id) {
+                    @let v = visual(n.tipo?.id);
+                    <li class="item" [class.nao-lida]="!n.lida">
+                        <span class="icone" [class]="'tom-' + v.tom" aria-hidden="true"><mat-icon>{{ v.icone }}</mat-icon></span>
+                        <div class="texto">
+                            <div class="linha">
+                                <strong class="titulo">{{ n.titulo }}</strong>
+                                @if (!n.lida) {
+                                    <span class="tag tag-ok">Nova</span>
+                                }
+                            </div>
+                            <p class="mensagem">{{ n.mensagem }}</p>
+                            <span class="quando" [title]="n.dataCadastro | date: 'dd/MM/yyyy HH:mm'">
+                                {{ n.tipo?.nome }} · {{ tempo(n.dataCadastro) }}
+                            </span>
+                        </div>
+                        <div class="acoes-item">
+                            @if (!n.lida) {
+                                <button mat-icon-button type="button" class="icone-acao" (click)="marcarComoLida(n)"
+                                    aria-label="Marcar como lida">
+                                    <mat-icon>done</mat-icon>
+                                </button>
+                            }
+                            @if (n.link) {
+                                <button matButton type="button" class="abrir" (click)="abrir(n)">
+                                    Abrir <mat-icon iconPositionEnd>arrow_forward</mat-icon>
+                                </button>
+                            }
+                        </div>
+                    </li>
+                } @empty {
+                    <li class="estado-vazio">
+                        <mat-icon aria-hidden="true">notifications_off</mat-icon>
+                        <strong>{{ somenteNaoLidas() ? 'Nenhuma notificação não lida' : 'Nenhuma notificação ainda' }}</strong>
+                        <p>Avisos de metas, pagamentos e lançamentos automáticos aparecem aqui.</p>
+                    </li>
+                }
+            </ul>
+        }
+
+        @if (totalItems() > 0) {
+            <mat-paginator [length]="totalItems()" [pageIndex]="pageIndex()" [pageSize]="pageSize()"
+                [pageSizeOptions]="[10, 20, 50]" (page)="mudarPagina($event)" />
+        }
+    </div>
+</section>

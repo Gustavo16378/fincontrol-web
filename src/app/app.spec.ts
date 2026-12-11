@@ -1,5 +1,5 @@
 import { provideHttpClient } from '@angular/common/http';
-import { provideHttpClientTesting } from '@angular/common/http/testing';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { App } from './app';
@@ -27,9 +27,18 @@ describe('App', () => {
     expect(compiled.querySelector('.marca-nome')?.textContent).toContain('FinControl');
   });
 
+  // o sino do usuario conta as nao lidas ao abrir: responde para a tela ficar estavel
+  function responderSino(): void {
+    TestBed.inject(HttpTestingController)
+      .match((r) => r.url.endsWith('/notificacoes/nao-lidas'))
+      .forEach((req) => req.flush({ total: 2 }));
+  }
+
   it('mostra o catalogo de planos no menu do usuario', async () => {
     entrarComo(TOKEN_USER);
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    responderSino();
     await fixture.whenStable();
 
     const link = (fixture.nativeElement as HTMLElement).querySelector('a[href="/planos/catalogo"]');
@@ -39,8 +48,21 @@ describe('App', () => {
   it('mostra o link do perfil para quem esta logado', async () => {
     entrarComo(TOKEN_USER);
     const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    responderSino();
     await fixture.whenStable();
 
     expect((fixture.nativeElement as HTMLElement).querySelector('a[href="/perfil"]')).not.toBeNull();
+  });
+
+  it('mostra o sino com o total de nao lidas para o usuario', async () => {
+    entrarComo(TOKEN_USER);
+    const fixture = TestBed.createComponent(App);
+    fixture.detectChanges();
+    responderSino();
+    await fixture.whenStable();
+
+    const sino = (fixture.nativeElement as HTMLElement).querySelector('app-notificacao-sino button');
+    expect(sino?.getAttribute('aria-label')).toBe('Notificações: 2 não lidas');
   });
 });
