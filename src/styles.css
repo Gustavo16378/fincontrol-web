@@ -681,6 +681,258 @@ textarea.mat-mdc-input-element {
     background-color: var(--color-danger-soft);
 }
 
+/* ===== Area do cliente: cartoes, barras de progresso e estados ===== */
+
+/* cartao branco com titulo (Inicio, Metas, Minha assinatura) */
+.bloco {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.bloco-cabecalho {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.bloco-titulo {
+    margin: 0;
+    color: var(--color-text-primary);
+    font-size: 1rem;
+    font-weight: 700;
+}
+
+.bloco-cabecalho .secundario {
+    margin: 0.1rem 0 0;
+}
+
+/* barra de progresso (metas e uso do plano): verde, amarelo ou vermelho */
+.progresso {
+    position: relative;
+    height: 8px;
+    overflow: hidden;
+    border-radius: var(--radius-full);
+    background: var(--color-divider);
+}
+
+.progresso-barra {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--color-success);
+    transition: width 0.4s ease;
+}
+
+.progresso-alerta .progresso-barra {
+    background: var(--color-warning);
+}
+
+.progresso-erro .progresso-barra {
+    background: var(--color-danger);
+}
+
+.texto-receita {
+    color: var(--color-success);
+}
+
+.texto-despesa {
+    color: var(--color-danger);
+}
+
+/* tela ou cartao sem dados: icone, frase e a acao que resolve */
+.estado-vazio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 2.5rem 1.5rem;
+    color: var(--color-text-secondary);
+    text-align: center;
+}
+
+.estado-vazio > mat-icon {
+    width: 40px;
+    height: 40px;
+    font-size: 40px;
+    color: var(--color-text-muted);
+}
+
+.estado-vazio strong {
+    color: var(--color-text-primary);
+    font-size: 1rem;
+}
+
+.estado-vazio p {
+    max-width: 28rem;
+    margin: 0;
+}
+
+.estado-vazio .acoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+/* cartao clicavel de escolha unica (periodicidade e forma de pagamento do checkout) */
+.escolha {
+    position: relative;
+    display: flex;
+    gap: 0.25rem 0.75rem;
+    padding: 1rem 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    color: var(--color-text-primary);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+.escolha:hover {
+    border-color: var(--color-text-muted);
+}
+
+.escolha:focus-visible {
+    outline: 3px solid var(--color-accent-soft);
+    outline-offset: 1px;
+}
+
+.escolha.escolhida {
+    border: 2px solid var(--color-accent);
+    background: var(--color-accent-soft);
+}
+
+/* indicador do mes (Inicio): rotulo com icone, valor grande e uma linha de apoio */
+.indicador {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-sm);
+}
+
+.indicador-rotulo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    min-height: 32px;
+    color: var(--color-text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.indicador-icone {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--radius-sm);
+}
+
+.indicador-icone mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+.indicador-valor {
+    color: var(--color-text-primary);
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+}
+
+/* link "voltar" acima do titulo da pagina */
+.link-voltar {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.link-voltar mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
+
+/* stepper do checkout: o cabecalho do passo nao fica cinza quando recebe o foco por codigo */
+.mat-stepper-horizontal .mat-step-header.cdk-program-focused,
+.mat-stepper-vertical .mat-step-header.cdk-program-focused {
+    background-color: transparent;
+}
+
+/* stepper vertical (telas estreitas): menos recuo para o conteudo caber */
+.mat-stepper-vertical .mat-vertical-content-container {
+    margin-left: 20px;
+}
+
+.mat-stepper-vertical .mat-vertical-content {
+    padding: 0 0 1rem 1rem;
+}
+
+/* texto so para leitor de tela */
+.visualmente-oculto {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.carregando-tela {
+    display: flex;
+    justify-content: center;
+    padding: 4rem 0;
+}
+
+/* esqueleto enquanto os dados chegam */
+.esqueleto {
+    border-radius: var(--radius-lg);
+    background: linear-gradient(90deg, var(--color-divider) 25%, var(--color-surface-hover) 50%, var(--color-divider) 75%);
+    background-size: 200% 100%;
+    animation: esqueleto 1.2s ease-in-out infinite;
+}
+
+@keyframes esqueleto {
+    from { background-position: 200% 0; }
+    to { background-position: -200% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .esqueleto { animation: none; }
+}
+
+/* menu do sino (o painel do mat-menu fica fora do componente) */
+.menu-notificacoes.mat-mdc-menu-panel {
+    width: 380px;
+    max-width: calc(100vw - 24px);
+}
+
+.menu-notificacoes .mat-mdc-menu-content {
+    padding: 0;
+}
+
 /* ===== Toast (MatSnackBar) ===== */
 
 .mat-mdc-snack-bar-container .mat-mdc-snackbar-surface {
