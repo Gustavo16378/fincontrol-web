@@ -28,22 +28,44 @@
     gap: 1rem;
 }
 
+/* saldo do mes: o cartao principal, azul-marinho e primeiro da fila */
 .kpi-destaque {
-    border-top: 3px solid var(--color-accent);
-    background: linear-gradient(160deg, var(--color-accent-soft), var(--color-surface) 60%);
+    position: relative;
+    order: -1;
+    overflow: hidden;
+    border: none;
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(0, 200, 150, 0.22), transparent 55%),
+        linear-gradient(150deg, #22355C, var(--color-primary-dark));
+    box-shadow: var(--shadow-md);
+}
+
+.kpi-destaque .indicador-rotulo,
+.kpi-destaque .secundario {
+    color: var(--sidebar-text);
+}
+
+.kpi-destaque .kpi-heroi {
+    color: var(--sidebar-text-active);
+}
+
+.kpi-destaque .indicador-icone.saldo {
+    background: rgba(0, 200, 150, 0.16);
+    color: var(--color-accent);
 }
 
 .kpi-destaque.negativo {
-    border-top-color: var(--color-danger);
-    background: linear-gradient(160deg, var(--color-danger-soft), var(--color-surface) 60%);
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(231, 76, 94, 0.28), transparent 55%),
+        linear-gradient(150deg, #22355C, var(--color-primary-dark));
 }
 
 .kpi-destaque.negativo .kpi-heroi {
-    color: var(--color-danger-text);
+    color: #FF9AA6;
 }
 
-.receita { background: var(--color-success-soft); color: var(--color-success); }
-.despesa { background: var(--color-danger-soft); color: var(--color-danger); }
+.receita { background: var(--color-success-soft); color: var(--color-success-text); }
+.despesa { background: var(--color-danger-soft); color: var(--color-danger-text); }
 .saldo { background: var(--color-accent-soft); color: var(--color-primary); }
 .projecao { background: var(--color-info-soft); color: var(--color-info); }
 
@@ -82,8 +104,8 @@
     font-size: 14px;
 }
 
-.variacao-alta { color: var(--color-danger); }
-.variacao-queda { color: var(--color-success); }
+.variacao-alta { color: var(--color-danger-text); }
+.variacao-queda { color: var(--color-success-text); }
 .variacao-neutra { color: var(--color-text-muted); }
 
 /* ===== cartoes ===== */
@@ -235,7 +257,12 @@
 }
 
 @media (max-width: 600px) {
-    .kpis { grid-template-columns: minmax(0, 1fr); }
+    /* saldo em cima, receitas e despesas lado a lado, projecao embaixo */
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.75rem; }
+    .kpis > .kpi-destaque, .kpis > :last-child { grid-column: 1 / -1; }
+    .kpis > .indicador:not(.kpi-destaque):not(:last-child) { padding: 1rem; }
+    .kpis > .indicador:not(.kpi-destaque):not(:last-child) .indicador-valor { font-size: 1.15rem; }
+    .kpis .variacao { white-space: normal; }
     .acoes-topo { width: 100%; }
     .acoes-topo > * { flex: 1 1 auto; }
 }
