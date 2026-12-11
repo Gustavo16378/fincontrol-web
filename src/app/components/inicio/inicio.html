@@ -1,0 +1,221 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Início</h1>
+            <p class="page-subtitle">Resumo das suas finanças em {{ nomeMes() }}</p>
+        </div>
+        <div class="acoes-topo">
+            <app-seletor-mes [mes]="mes()" (mesChange)="mudarMes($event)" />
+            <a matButton="filled" routerLink="/transacoes/new">
+                <mat-icon>add</mat-icon>
+                Nova transação
+            </a>
+        </div>
+    </header>
+
+    @if (erro(); as erro) {
+        <div class="callout callout-erro" role="alert">
+            <mat-icon aria-hidden="true">error</mat-icon>
+            <span>{{ erro }}</span>
+            <button matButton type="button" class="tentar" (click)="carregar()">Tentar de novo</button>
+        </div>
+    }
+
+    @if (dados(); as d) {
+        <div class="conteudo" [class.atualizando]="carregando()" [attr.aria-busy]="carregando()">
+            <!-- ===== numeros do mes ===== -->
+            <div class="kpis">
+                <article class="indicador">
+                    <span class="indicador-rotulo"><span class="indicador-icone receita" aria-hidden="true"><mat-icon>trending_up</mat-icon></span> Receitas</span>
+                    <strong class="indicador-valor">{{ d.receitas | currency: 'BRL' }}</strong>
+                    <span class="secundario">Mês anterior: {{ d.receitasMesAnterior | currency: 'BRL' }}</span>
+                </article>
+
+                <article class="indicador">
+                    <span class="indicador-rotulo"><span class="indicador-icone despesa" aria-hidden="true"><mat-icon>trending_down</mat-icon></span> Despesas</span>
+                    <strong class="indicador-valor">{{ d.despesas | currency: 'BRL' }}</strong>
+                    @if (d.variacaoDespesasPercentual !== null) {
+                        <span class="variacao" [class]="'variacao-' + tomVariacao(d.variacaoDespesasPercentual)">
+                            <mat-icon aria-hidden="true">{{ d.variacaoDespesasPercentual > 0 ? 'arrow_upward' : 'arrow_downward' }}</mat-icon>
+                            {{ sinal(d.variacaoDespesasPercentual) }}{{ abs(d.variacaoDespesasPercentual) | number: '1.1-1' }}% vs. mês anterior
+                        </span>
+                    } @else {
+                        <span class="secundario">Sem despesas no mês anterior</span>
+                    }
+                </article>
+
+                <article class="indicador kpi-destaque" [class.negativo]="d.saldo < 0">
+                    <span class="indicador-rotulo"><span class="indicador-icone saldo" aria-hidden="true"><mat-icon>account_balance_wallet</mat-icon></span> Saldo do mês</span>
+                    <strong class="indicador-valor kpi-heroi">{{ d.saldo | currency: 'BRL' }}</strong>
+                    <span class="secundario">{{ d.saldo < 0 ? 'Você gastou mais do que recebeu' : 'Receitas menos despesas' }}</span>
+                </article>
+
+                <article class="indicador">
+                    <span class="indicador-rotulo">
+                        <span class="indicador-icone projecao" aria-hidden="true"><mat-icon>query_stats</mat-icon></span> Projeção de despesas
+                        <button mat-icon-button type="button" class="info" aria-label="Como a projeção é calculada"
+                            matTooltip="Despesas até hoje ÷ dias passados × dias do mês. Em meses encerrados é o total gasto.">
+                            <mat-icon>info</mat-icon>
+                        </button>
+                    </span>
+                    <strong class="indicador-valor">{{ d.projecaoDespesasFimMes | currency: 'BRL' }}</strong>
+                    @if (ehMesAtual()) {
+                        <div class="progresso" [class.progresso-alerta]="usoDaProjecao() >= 80" role="presentation">
+                            <span class="progresso-barra" [style.width.%]="usoDaProjecao()"></span>
+                        </div>
+                        <span class="secundario">
+                            {{ d.diasRestantes }} {{ d.diasRestantes === 1 ? 'dia restante' : 'dias restantes' }} no mês
+                        </span>
+                    } @else if (ehMesFuturo()) {
+                        <span class="secundario">O mês ainda não começou</span>
+                    } @else {
+                        <span class="secundario">Mês encerrado: total gasto</span>
+                    }
+                </article>
+            </div>
+
+            @if (vazio()) {
+                <div class="bloco estado-vazio">
+                    <mat-icon aria-hidden="true">savings</mat-icon>
+                    <strong>Nenhum lançamento em {{ nomeMes() }}</strong>
+                    <p>Registre receitas e despesas para ver o saldo, a projeção e para onde vai o seu dinheiro.</p>
+                    <div class="acoes">
+                        <a matButton="filled" routerLink="/transacoes/new"><mat-icon>add</mat-icon> Nova transação</a>
+                        <a matButton="outlined" routerLink="/recorrencias">Configurar recorrências</a>
+                    </div>
+                </div>
+            }
+
+            <div class="grade">
+                <!-- ===== evolucao ===== -->
+                <article class="bloco evolucao">
+                    <header class="bloco-cabecalho">
+                        <div>
+                            <h2 class="bloco-titulo">Evolução dos últimos 6 meses</h2>
+                            <p class="secundario">Despesas em colunas e receitas na linha</p>
+                        </div>
+                    </header>
+                    <app-grafico-colunas titulo="Receitas e despesas dos últimos 6 meses" formato="moeda"
+                        [series]="serieDespesas" [serieLinha]="serieReceitas" [colunas]="colunasEvolucao()" />
+                </article>
+
+                <!-- ===== gastos por categoria (RN04) ===== -->
+                <article class="bloco categorias">
+                    <header class="bloco-cabecalho">
+                        <div>
+                            <h2 class="bloco-titulo">Para onde foi o dinheiro</h2>
+                            <p class="secundario">Despesas por categoria e variação vs. mês anterior</p>
+                        </div>
+                    </header>
+                    @if (d.gastosPorCategoria.length === 0) {
+                        <div class="estado-vazio pequeno">
+                            <mat-icon aria-hidden="true">pie_chart</mat-icon>
+                            <span>Sem despesas neste mês.</span>
+                        </div>
+                    } @else {
+                        <ul class="lista-categorias">
+                            @for (g of d.gastosPorCategoria; track g.idCategoria) {
+                                <li>
+                                    <div class="cat-linha">
+                                        <span class="cat-nome"><span class="cor-ponto" [style.background]="g.cor || 'var(--color-text-muted)'"></span>{{ g.nome }}</span>
+                                        <strong class="num">{{ g.total | currency: 'BRL' }}</strong>
+                                    </div>
+                                    <div class="cat-trilho" role="presentation">
+                                        <span class="cat-barra" [style.width.%]="larguraCategoria(g.total)" [style.background]="g.cor || 'var(--color-primary)'"></span>
+                                    </div>
+                                    <div class="cat-detalhe">
+                                        <span>{{ g.percentual | number: '1.1-1' }}% das despesas</span>
+                                        @if (g.variacaoPercentual !== null) {
+                                            <span class="variacao" [class]="'variacao-' + tomVariacao(g.variacaoPercentual)">
+                                                {{ sinal(g.variacaoPercentual) }}{{ abs(g.variacaoPercentual) | number: '1.1-1' }}%
+                                            </span>
+                                        } @else {
+                                            <span class="variacao variacao-neutra">novo</span>
+                                        }
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </article>
+
+                <!-- ===== metas do mes (semaforo) ===== -->
+                <article class="bloco metas">
+                    <header class="bloco-cabecalho">
+                        <h2 class="bloco-titulo">Metas do mês</h2>
+                        <a matButton routerLink="/metas" class="link-bloco">Ver metas <mat-icon iconPositionEnd>arrow_forward</mat-icon></a>
+                    </header>
+                    @if (d.metas.length === 0) {
+                        <div class="estado-vazio pequeno">
+                            <mat-icon aria-hidden="true">flag</mat-icon>
+                            <span>Nenhuma meta para {{ nomeMes() }}.</span>
+                            <a matButton="outlined" routerLink="/metas/new">Criar meta</a>
+                        </div>
+                    } @else {
+                        <ul class="lista-metas">
+                            @for (m of d.metas; track m.id) {
+                                <li>
+                                    <div class="cat-linha">
+                                        <span class="cat-nome"><span class="cor-ponto" [style.background]="m.cor || 'var(--color-text-muted)'"></span>{{ m.categoria }}</span>
+                                        <span class="tag" [class]="'tag-' + tomMeta(m.situacao.id)">{{ m.situacao.nome }}</span>
+                                    </div>
+                                    <div class="progresso" [class]="'progresso-' + tomMeta(m.situacao.id)" role="progressbar"
+                                        [attr.aria-valuenow]="m.percentual" aria-valuemin="0" aria-valuemax="100" [attr.aria-label]="'Meta de ' + m.categoria">
+                                        <span class="progresso-barra" [style.width.%]="larguraMeta(m.percentual)"></span>
+                                    </div>
+                                    <div class="cat-detalhe">
+                                        <span>{{ m.gasto | currency: 'BRL' }} de {{ m.valorLimite | currency: 'BRL' }}</span>
+                                        <strong>{{ m.percentual | number: '1.0-0' }}%</strong>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </article>
+
+                <!-- ===== ultimas transacoes ===== -->
+                <article class="bloco ultimas">
+                    <header class="bloco-cabecalho">
+                        <h2 class="bloco-titulo">Últimas transações</h2>
+                        <a matButton routerLink="/transacoes" class="link-bloco">Ver todas <mat-icon iconPositionEnd>arrow_forward</mat-icon></a>
+                    </header>
+                    @if (d.ultimasTransacoes.length === 0) {
+                        <div class="estado-vazio pequeno">
+                            <mat-icon aria-hidden="true">receipt_long</mat-icon>
+                            <span>Nenhuma transação neste mês.</span>
+                        </div>
+                    } @else {
+                        <ul class="lista-transacoes">
+                            @for (t of d.ultimasTransacoes; track t.id) {
+                                <li>
+                                    <span class="t-icone" [style.--cor]="t.categoria?.cor || 'var(--color-text-muted)'" aria-hidden="true">
+                                        <mat-icon>{{ t.tipo?.id === 1 ? 'south_west' : 'north_east' }}</mat-icon>
+                                    </span>
+                                    <div class="t-texto">
+                                        <span class="t-descricao">
+                                            {{ t.descricao }}
+                                            @if (t.idRecorrencia) {
+                                                <mat-icon class="t-recorrente" matTooltip="Gerada por recorrência" role="img" aria-hidden="false" aria-label="Gerada por recorrência">event_repeat</mat-icon>
+                                            }
+                                        </span>
+                                        <span class="secundario">{{ t.categoria?.nome }} · {{ t.data | date: 'dd/MM' }}</span>
+                                    </div>
+                                    <strong class="num" [class]="t.tipo?.id === 1 ? 'texto-receita' : 'texto-despesa'">
+                                        {{ t.tipo?.id === 1 ? '+' : '−' }} {{ t.valor | currency: 'BRL' }}
+                                    </strong>
+                                </li>
+                            }
+                        </ul>
+                    }
+                </article>
+            </div>
+        </div>
+    } @else if (carregando()) {
+        <div class="esqueletos" aria-busy="true" aria-label="Carregando o resumo do mês">
+            @for (i of [1, 2, 3, 4]; track i) {
+                <div class="esqueleto kpi-esqueleto"></div>
+            }
+            <div class="esqueleto grafico-esqueleto"></div>
+        </div>
+    }
+</section>

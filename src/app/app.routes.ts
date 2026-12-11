@@ -66,6 +66,9 @@ export const routes: Routes = [
         {path: '', canActivateChild: [userGuard], children: [
             // area do cliente (Inicio, notificacoes, metas, recorrencias, IRPF, assinatura e checkout):
             // telas carregadas sob demanda (loadComponent) para o bundle inicial caber no budget
+            {path: 'inicio', title: 'Início',
+                loadComponent: () => import('./components/inicio/inicio').then((m) => m.Inicio)},
+
             {path: 'transacoes', component: TransacaoList, title: 'Lista de Transações'},
             {path: 'transacoes/new', component: TransacaoForm, title: 'Nova Transação'},
             {path: 'transacoes/edit/:id', component: TransacaoForm, title: 'Editar Transação',
