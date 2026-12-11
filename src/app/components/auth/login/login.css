@@ -2,9 +2,15 @@
     max-width: 400px;
 }
 
+/* "Esqueci minha senha" alinhado a direita, logo abaixo do campo de senha */
+.link-esqueci {
+    align-self: flex-end;
+    margin: -0.5rem 0 0.75rem;
+    font-size: 0.875rem;
+}
+
 .botao-entrar {
     width: 100%;
-    margin-top: 0.5rem;
 }
 
 .botao-entrar mat-spinner {

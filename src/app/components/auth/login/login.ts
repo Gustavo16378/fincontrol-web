@@ -9,7 +9,7 @@ import { MatInputModule } from '@angular/material/input';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { AuthService } from '../../../services/auth.service';
 import { aplicarErrosDaApi, limparErrosDaApi, mensagemDeErro } from '../../../utils/form-errors';
-import { Logo } from '../../logo/logo';
+import { AuthMarca } from '../auth-marca/auth-marca';
 
 @Component({
   imports: [
@@ -20,7 +20,7 @@ import { Logo } from '../../logo/logo';
     MatButtonModule,
     MatIconModule,
     MatProgressSpinnerModule,
-    Logo,
+    AuthMarca,
   ],
   selector: 'app-login',
   styleUrl: './login.css',

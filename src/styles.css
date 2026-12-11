@@ -1016,77 +1016,160 @@ textarea.mat-mdc-input-element {
     }
 }
 
-/* ===== Login e cadastro: marca a esquerda, formulario a direita ===== */
+/* ===== Login, cadastro e nova senha: painel de marca a esquerda, formulario a direita ===== */
 
 .auth {
     display: grid;
-    grid-template-columns: minmax(320px, 5fr) 7fr;
+    grid-template-columns: minmax(380px, 5fr) 7fr;
     min-height: 100vh;
+    min-height: 100dvh;
+    background: var(--color-surface);
 }
 
+/* painel de marca (components/auth/auth-marca) */
 .auth-marca {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 3rem;
-    background: var(--sidebar-bg);
+    gap: 2.5rem;
+    overflow: hidden;
+    padding: 2.75rem 3rem;
+    background:
+        radial-gradient(120% 70% at 100% 100%, rgba(0, 200, 150, 0.16), transparent 60%),
+        linear-gradient(160deg, #22355C 0%, var(--color-primary) 45%, var(--color-primary-dark) 100%);
     color: var(--sidebar-text-active);
 }
 
-/* simbolo (components/logo) */
+.auth-marca-topo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
 .auth-logo {
-    width: 56px;
-    height: 56px;
+    width: 40px;
+    height: 40px;
     color: var(--sidebar-text-active);
 }
 
 /* "Fin" em negrito, "Control" regular */
-.auth-titulo {
-    margin: 0;
-    font-size: 2.75rem;
+.auth-nome {
+    font-size: 1.35rem;
     font-weight: 400;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
 }
 
-.auth-titulo strong {
+.auth-nome strong {
     font-weight: 800;
 }
 
+.auth-mensagem {
+    margin-top: auto;
+}
+
+.auth-titulo {
+    max-width: 11ch;
+    margin: 0;
+    font-size: clamp(2.5rem, 3.6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.04;
+    letter-spacing: -0.04em;
+    text-wrap: balance;
+}
+
 .auth-frase {
-    max-width: 26rem;
-    margin: 0.75rem 0 0;
+    max-width: 25rem;
+    margin: 1.25rem 0 0;
     color: var(--sidebar-text);
-    font-size: 1rem;
-    line-height: 1.5;
+    font-size: 1.05rem;
+    line-height: 1.6;
 }
 
 .auth-itens {
     display: flex;
     flex-direction: column;
-    gap: 0.75rem;
+    gap: 0.875rem;
     margin: 0;
-    padding: 1.5rem 0 0;
-    border-top: 1px solid var(--sidebar-divider);
+    padding: 0;
     list-style: none;
     color: var(--sidebar-text);
+    font-size: 0.95rem;
 }
 
 .auth-itens li {
     display: flex;
     align-items: center;
-    gap: 0.6rem;
+    gap: 0.75rem;
 }
 
-.auth-itens mat-icon {
+.auth-item-icone {
+    display: grid;
+    flex-shrink: 0;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.auth-item-icone mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
     color: var(--color-accent);
 }
 
+/* o simbolo ampliado: grafico de rosa recortado no canto do painel, atras do texto */
+.rosa {
+    position: absolute;
+    z-index: -1;
+    top: 4%;
+    right: 3%;
+    width: 74%;
+    max-width: 520px;
+    overflow: visible;
+    pointer-events: none;
+}
+
+.rosa-anel {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.07);
+    stroke-width: 0.5;
+}
+
+.rosa-fatia {
+    fill: rgba(255, 255, 255, 0.06);
+    stroke: var(--color-primary);
+    stroke-width: 1.2;
+    transform-origin: 0 0;
+    animation: rosa-abre 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.rosa-fatia.rosa-destaque {
+    fill: var(--color-accent);
+}
+
+.rosa-miolo {
+    fill: var(--color-primary);
+}
+
+@keyframes rosa-abre {
+    from { transform: scale(0.2); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .rosa-fatia { animation: none; }
+}
+
+/* lado do formulario */
 .auth-conteudo {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 2rem 1.5rem;
+    padding: 3rem 2rem;
     overflow-y: auto;
 }
 
@@ -1095,58 +1178,92 @@ textarea.mat-mdc-input-element {
     max-width: 600px;
 }
 
+.auth-cabecalho {
+    margin-bottom: 2rem;
+}
+
 .auth-card .titulo {
-    margin: 0.25rem 0 1.5rem;
-    font-size: 2rem;
+    margin: 0;
+    font-size: 2.25rem;
     font-weight: 800;
-    letter-spacing: -0.02em;
+    line-height: 1.15;
+    letter-spacing: -0.035em;
+}
+
+.auth-subtitulo {
+    margin: 0.5rem 0 0;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
 }
 
 .auth-card form {
     display: flex;
     flex-direction: column;
-    gap: 0.25rem;
+    gap: 0.35rem;
 }
 
 .auth-card .mensagem {
-    margin-bottom: 1rem;
+    margin-bottom: 1.25rem;
 }
 
 .auth-card .mat-mdc-form-field {
     width: 100%;
 }
 
+/* campos mais altos e o botao principal mais alto nas telas de acesso */
+.auth-card {
+    --mat-form-field-container-height: 52px;
+    --mat-form-field-container-vertical-padding: 14px;
+    --mat-button-filled-container-height: 48px;
+}
+
 .auth-card .rodape {
-    margin: 1.5rem 0 0;
+    margin: 1.75rem 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-divider);
     color: var(--color-text-secondary);
     text-align: center;
 }
 
-.auth-card .rodape a {
-    font-weight: 600;
-}
-
-@media (max-width: 900px) {
+@media (max-width: 960px) {
     .auth {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows: auto 1fr;
+        background: var(--color-primary-dark);
     }
 
+    /* no celular so a marca em cima; o formulario sobe sobre ela como uma folha */
     .auth-marca {
-        justify-content: flex-start;
-        gap: 1rem;
-        padding: 1.5rem;
+        gap: 0;
+        padding: 1.75rem 1.25rem 3.75rem;
+    }
+
+    .auth-mensagem,
+    .auth-itens {
+        display: none;
+    }
+
+    .rosa {
+        top: -70px;
+        right: -40px;
+        width: 240px;
     }
 
     .auth-conteudo {
+        position: relative;
+        z-index: 1;
         align-items: flex-start;
+        margin-top: -1.75rem;
+        padding: 2rem 1.25rem 2.5rem;
+        border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+        background: var(--color-surface);
     }
 
-    .auth-titulo {
-        font-size: 2rem;
+    .auth-card .titulo {
+        font-size: 1.875rem;
     }
 
-    .auth-itens {
-        display: none;
+    .auth-cabecalho {
+        margin-bottom: 1.5rem;
     }
 }

@@ -22,7 +22,7 @@ import {
 } from '../../../utils/cadastro';
 import { aplicarErrosDaApi, limparErrosDaApi, mensagemDeErro } from '../../../utils/form-errors';
 import { DadosCompletos } from '../../cadastro/dados-completos/dados-completos';
-import { Logo } from '../../logo/logo';
+import { AuthMarca } from '../auth-marca/auth-marca';
 
 // Cadastro publico (sempre papel USER) em duas formas: simples (so nome, e-mail e senha) ou
 // completo (tambem dados fiscais e endereco). Depois a pessoa entra pela tela de login.
@@ -37,7 +37,7 @@ import { Logo } from '../../logo/logo';
     MatInputModule,
     MatProgressSpinnerModule,
     DadosCompletos,
-    Logo,
+    AuthMarca,
   ],
   selector: 'app-registro',
   styleUrl: './registro.css',

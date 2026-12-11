@@ -1,21 +1,12 @@
 <div class="auth">
-    <aside class="auth-marca" aria-hidden="true">
-        <app-logo class="auth-logo" />
-        <div>
-            <p class="auth-titulo"><strong>Fin</strong>Control</p>
-            <p class="auth-frase">Receitas, despesas e contatos de pessoas físicas, MEIs e microempresas, em um só lugar.</p>
-        </div>
-        <ul class="auth-itens">
-            <li><mat-icon>swap_vert</mat-icon> Transações separadas entre pessoal e empresa</li>
-            <li><mat-icon>speed</mat-icon> Saiba quanto falta para o teto anual do MEI</li>
-            <li><mat-icon>autorenew</mat-icon> Contas fixas lançadas sozinhas todo mês</li>
-        </ul>
-    </aside>
+    <app-auth-marca />
 
     <main class="auth-conteudo">
         <div class="auth-card">
-            <span class="label-caps">Bem-vindo de volta</span>
-            <h1 class="titulo">Entrar</h1>
+            <header class="auth-cabecalho">
+                <h1 class="titulo">Entrar</h1>
+                <p class="auth-subtitulo">Bem-vindo de volta. Entre com seu e-mail e senha.</p>
+            </header>
 
             @if (aviso(); as aviso) {
                 <p class="mensagem mensagem-aviso callout" role="status">
@@ -53,6 +44,7 @@
                     }
                 </mat-form-field>
 
+                <a routerLink="/esqueci-senha" class="link-esqueci">Esqueci minha senha</a>
                 <button matButton="filled" type="submit" class="botao-entrar" [disabled]="entrando()">
                     @if (entrando()) {
                         <mat-spinner diameter="20"></mat-spinner>
@@ -63,7 +55,6 @@
                 </button>
             </form>
 
-            <p class="rodape"><a routerLink="/esqueci-senha">Esqueci minha senha</a></p>
             <p class="rodape">Não tem conta? <a routerLink="/registro">Criar conta</a></p>
         </div>
     </main>

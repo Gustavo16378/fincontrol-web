@@ -12,3 +12,19 @@
     margin-right: 0.5rem;
     vertical-align: middle;
 }
+
+.auth-subtitulo {
+    margin: -1.25rem 0 1.5rem;
+}
+
+.link-voltar-login {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.link-voltar-login mat-icon {
+    width: 18px;
+    height: 18px;
+    font-size: 18px;
+}
