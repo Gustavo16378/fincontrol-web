@@ -48,8 +48,42 @@
     box-shadow: var(--shadow-sm);
 }
 
+/* MRR: o numero principal do painel, no cartao azul-marinho (mesmo tratamento do saldo no Inicio) */
 .kpi-destaque {
-    border-top: 3px solid var(--color-accent);
+    border: none;
+    background:
+        radial-gradient(120% 90% at 100% 0%, rgba(0, 200, 150, 0.22), transparent 55%),
+        linear-gradient(150deg, #22355C, var(--color-primary-dark));
+    box-shadow: var(--shadow-md);
+    color: var(--sidebar-text);
+}
+
+.kpi-destaque .label-caps,
+.kpi-destaque .secundario {
+    color: var(--sidebar-text);
+}
+
+.kpi-destaque .kpi-valor {
+    color: var(--sidebar-text-active);
+}
+
+.kpi-destaque .info mat-icon {
+    color: var(--sidebar-text-muted);
+}
+
+/* telas largas: tres cartoes em cima e dois embaixo, sem sobrar um sozinho */
+@media (min-width: 1200px) {
+    .kpis {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .kpis > .kpi:nth-child(-n + 3) {
+        grid-column: span 2;
+    }
+
+    .kpis > .kpi:nth-child(n + 4) {
+        grid-column: span 3;
+    }
 }
 
 .kpi-cabecalho,

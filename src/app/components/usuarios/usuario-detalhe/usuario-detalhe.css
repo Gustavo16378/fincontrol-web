@@ -47,8 +47,13 @@
 
 .cabecalho-acoes {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.75rem;
+}
+
+.tags .tag {
+    white-space: normal;
 }
 
 .contagens {
@@ -171,7 +176,24 @@
 
 @media (max-width: 768px) {
     .contagens {
-        grid-template-columns: minmax(0, 1fr);
+        gap: 0.5rem;
+    }
+
+    .contagem {
+        padding: 0.65rem 0.25rem;
+    }
+
+    .numero {
+        font-size: 1.3rem;
+    }
+
+    .identidade {
+        flex: 1 1 calc(100% - 64px);
+        min-width: 0;
+    }
+
+    .cabecalho-acoes {
+        width: 100%;
     }
 }
 
