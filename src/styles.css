@@ -1172,6 +1172,10 @@ textarea.mat-mdc-input-element {
         text-align: left;
     }
 
+    .data-card .mat-column-numero + .mat-mdc-cell {
+        padding-left: 0;
+    }
+
     .data-card .mat-mdc-cell.col-principal {
         order: -2;
         flex: 1 1 calc(100% - 9.5rem);
