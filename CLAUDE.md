@@ -10,7 +10,7 @@ A API é **outro repositório** (`fincontrol-backend`, normalmente clonado ao la
 `../fincontrol-backend`), que também sobe o Keycloak (`docker compose up -d`); o front não fala com ele. Os `models/*.model.ts` espelham os
 DTOs do back: quando um DTO, endpoint ou código de enum muda lá, ajuste aqui num commit próprio deste repositório.
 
-Documentação para humanos: `README.md` (como subir, login, telas da área administrativa).
+Documentação para humanos: `README.md` (como subir, login, telas da área do cliente e da área administrativa).
 
 ## Comandos
 
@@ -29,11 +29,12 @@ Node 22.22.3 ou mais novo (exigência do Angular CLI 22). Prettier: `printWidth`
 | Pasta | Conteúdo |
 |---|---|
 | `components/<area>/<area>-list`, `-form`, `-dialog` | Uma pasta por tela, com `.ts`, `.html` e `.css` separados. Classes sem sufixo (`CupomForm`, `CupomList`) |
+| `components/compartilhado` | Peças usadas por várias telas: `seletor-mes` (mês anterior/próximo) e `bloqueio-plano` (estado "Recurso do plano ...") |
 | `services` | Um service por recurso da API (`findAll`, `findById`, `create`, `update`, `delete`) |
 | `models` | Interfaces da resposta (`Cupom`) e do corpo enviado (`CupomRequest`), mais funções puras do domínio |
 | `resolvers` | `ResolveFn` que carrega a entidade nas rotas `edit/:id` |
 | `auth` | `auth-config.ts` (`AUTH_HABILITADA`), guards, interceptor do token e aviso de acesso negado |
-| `utils` | `form-errors.ts`, `data.ts` (datas ISO), `documento.ts` (CPF/CNPJ), `data-br-adapter.ts`, `arquivo.ts` (validação de imagem e erros de envio) |
+| `utils` | `form-errors.ts`, `data.ts` (datas ISO), `mes.ts` (meses `yyyy-MM`), `plano-bloqueio.ts` (limites do plano), `documento.ts` (CPF/CNPJ), `data-br-adapter.ts`, `arquivo.ts` (validação de imagem e erros de envio) |
 | `testing` | `sessao-falsa.ts` (JWT falso e `entrarComo`) e `planos-falsos.ts` (`criarPlano`, `criarImagem`) para os testes |
 
 Rotas em `app.routes.ts`, num único arquivo: as telas do usuário ficam sob `userGuard` e as do admin sob
@@ -48,8 +49,10 @@ massa sem pedirem:
 
 - **Injeção:** use `inject()`. Metade dos arquivos ainda usa injeção pelo construtor; não converta arquivos
   inteiros de passagem.
-- **Rotas:** os componentes são importados diretamente, sem lazy loading. Mantenha assim, a menos que a tarefa
-  seja justamente essa.
+- **Rotas:** os componentes antigos são importados diretamente. As telas da área do cliente (Início,
+  notificações, metas, recorrências, IRPF, minha assinatura e checkout) usam `loadComponent`, para o bundle
+  inicial ficar abaixo do budget de 1,5 MB. Tela nova grande da área do cliente segue o `loadComponent`; não
+  converta as rotas antigas sem pedirem.
 - **Formulários:** use **Reactive Forms** (`FormBuilder`), não Signal Forms, porque os utilitários de erro
   dependem de `FormGroup`. Padrão: um mapa `fieldMessages` por campo, `mensagemDeErro()` no template e
   `limparErrosDaApi()` + `aplicarErrosDaApi()` ao salvar. O back devolve erros no formato `ApiProblem`
@@ -80,6 +83,20 @@ massa sem pedirem:
     (`alteracaoImagem`), e o Salvar faz o PUT dos dados e, se der certo, o PUT/DELETE em `/planos/{id}/imagem`.
     Se só a imagem falhar, o form avisa que os dados foram salvos e mantém a alteração pendente. A imagem só
     existe na edição: depois de criar um plano, o form navega para a edição dele.
+- **Área do cliente:**
+  - Valores em R$ com `| currency: 'BRL'` (o locale pt-BR já põe "R$ 1.234,56"); meses no formato da API
+    (`yyyy-MM`) com `utils/mes.ts` (`mesAtual`, `somarMeses`, `nomeDoMes`).
+  - Classes globais de `styles.css` para as telas do cliente: `.bloco` (cartão com `.bloco-cabecalho` e
+    `.bloco-titulo`), `.indicador` (número do mês), `.progresso` + `.progresso-barra` (`.progresso-alerta`,
+    `.progresso-erro`), `.estado-vazio`, `.esqueleto` (carregando) e `.escolha` (cartão de escolha única).
+  - Limites do plano (RN17), em `utils/plano-bloqueio.ts`: o 400 com `field: "plano"` vira snack com a ação
+    **Ver planos** (`mensagemDeLimiteDoPlano` + `avisarLimiteDoPlano`); o 403 de módulo fora do plano
+    (`ehBloqueioDoPlano`) vira o componente `bloqueio-plano`, e o interceptor não mostra o aviso de acesso
+    negado para ele. Antes de chamar o módulo, a tela confere `GET /meu-plano/recursos`.
+  - O sino (`notificacoes/notificacao-sino`) fica em `app.html`, só para a role `USER`, e consulta
+    `/notificacoes/nao-lidas` ao abrir: testes do `App` logados como USER respondem essa chamada.
+  - O pagamento do checkout é **só interface** (`assinatura/pagamento-simulado`): nada além do
+    `idFormaPagamento` vai para o back. Não ligue esses campos a nenhum serviço.
 - **Privacidade (regra do produto):** telas do admin nunca mostram o conteúdo das finanças pessoais dos usuários
   (transações, categorias, contatos), só quantidades.
 
