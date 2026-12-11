@@ -1,0 +1,117 @@
+<section class="page">
+    <header class="page-header">
+        <div>
+            <h1 class="page-title">Metas</h1>
+            <p class="page-subtitle">Limites de gasto por categoria em {{ nomeMes() }}</p>
+        </div>
+        <div class="acoes-topo">
+            <button matButton="outlined" type="button" (click)="copiarDoMesAnterior()" [disabled]="copiando()"
+                [matTooltip]="'Copia as metas de ' + nomeMesAnterior() + ' que ainda não existem neste mês'">
+                <mat-icon>content_copy</mat-icon>
+                Copiar do mês anterior
+            </button>
+            <a matButton="filled" routerLink="/metas/new" [queryParams]="{ mes: mes() }">
+                <mat-icon>add</mat-icon>
+                Nova meta
+            </a>
+        </div>
+    </header>
+
+    <div class="barra-mes">
+        <app-seletor-mes [mes]="mes()" (mesChange)="mudarMes($event)" />
+        @if (carregando() && metas().length > 0) {
+            <mat-progress-spinner mode="indeterminate" diameter="20" aria-label="Carregando" />
+        }
+    </div>
+
+    @if (erro()) {
+        <div class="callout callout-erro" role="alert">
+            <mat-icon aria-hidden="true">error</mat-icon>
+            <span>Não foi possível carregar as metas.</span>
+            <button matButton type="button" class="tentar" (click)="carregar()">Tentar de novo</button>
+        </div>
+    } @else if (carregando() && metas().length === 0) {
+        <div class="cards">
+            @for (i of [1, 2, 3]; track i) {
+                <div class="esqueleto card-esqueleto"></div>
+            }
+        </div>
+    } @else if (metas().length === 0) {
+        <div class="bloco estado-vazio">
+            <mat-icon aria-hidden="true">flag</mat-icon>
+            <strong>Nenhuma meta em {{ nomeMes() }}</strong>
+            <p>Defina quanto quer gastar em cada categoria. O FinControl avisa quando você chegar a 80% e quando passar do limite.</p>
+            <div class="acoes">
+                <a matButton="filled" routerLink="/metas/new" [queryParams]="{ mes: mes() }"><mat-icon>add</mat-icon> Nova meta</a>
+                <button matButton="outlined" type="button" (click)="copiarDoMesAnterior()" [disabled]="copiando()">
+                    Copiar de {{ nomeMesAnterior() }}
+                </button>
+            </div>
+        </div>
+    } @else {
+        <div class="resumo" [class.atualizando]="carregando()">
+            <div>
+                <span class="label-caps">Gasto nas metas</span>
+                <strong class="num">{{ resumo().gasto | currency: 'BRL' }} <small>de {{ resumo().limite | currency: 'BRL' }}</small></strong>
+            </div>
+            <div class="contagens">
+                <span class="tag">{{ metas().length }} {{ metas().length === 1 ? 'meta' : 'metas' }}</span>
+                @if (resumo().alerta > 0) {
+                    <span class="tag tag-alerta">{{ resumo().alerta }} em alerta</span>
+                }
+                @if (resumo().estouradas > 0) {
+                    <span class="tag tag-erro">{{ resumo().estouradas }} {{ resumo().estouradas === 1 ? 'estourada' : 'estouradas' }}</span>
+                }
+            </div>
+        </div>
+
+        <ul class="cards" [class.atualizando]="carregando()">
+            @for (meta of metas(); track meta.id) {
+                @let t = tom(meta.situacao.id);
+                @let sobra = restante(meta);
+                <li>
+                    <article class="card" [class]="'card-' + t" [attr.aria-labelledby]="'meta-' + meta.id">
+                        <header class="card-topo">
+                            <span class="categoria">
+                                <span class="cor-ponto" [style.background]="meta.categoria.cor || 'var(--color-text-muted)'"></span>
+                                <h2 [id]="'meta-' + meta.id">{{ meta.categoria.nome }}</h2>
+                            </span>
+                            <span class="tag" [class]="'tag-' + t">{{ meta.situacao.nome }}</span>
+                        </header>
+
+                        <div class="valores">
+                            <strong class="num">{{ meta.gasto | currency: 'BRL' }}</strong>
+                            <span class="secundario">de {{ meta.valorLimite | currency: 'BRL' }}</span>
+                        </div>
+
+                        <div class="progresso grande" [class]="'progresso-' + t" role="progressbar" aria-valuemin="0" aria-valuemax="100"
+                            [attr.aria-valuenow]="meta.percentual" [attr.aria-label]="'Uso da meta de ' + meta.categoria.nome">
+                            <span class="progresso-barra" [style.width.%]="largura(meta.percentual)"></span>
+                        </div>
+
+                        <div class="rodape">
+                            <span class="percentual" [class]="'texto-' + t">{{ meta.percentual | number: '1.0-1' }}%</span>
+                            <span class="secundario">
+                                @if (sobra >= 0) {
+                                    Restam {{ sobra | currency: 'BRL' }}
+                                } @else {
+                                    {{ -sobra | currency: 'BRL' }} acima do limite
+                                }
+                            </span>
+                        </div>
+
+                        <footer class="card-acoes">
+                            <a mat-icon-button class="icone-acao" [routerLink]="['/metas/edit', meta.id]" aria-label="Editar meta" matTooltip="Editar">
+                                <mat-icon>edit</mat-icon>
+                            </a>
+                            <button mat-icon-button type="button" class="icone-acao perigo" (click)="excluir(meta)"
+                                aria-label="Excluir meta" matTooltip="Excluir">
+                                <mat-icon>delete</mat-icon>
+                            </button>
+                        </footer>
+                    </article>
+                </li>
+            }
+        </ul>
+    }
+</section>
