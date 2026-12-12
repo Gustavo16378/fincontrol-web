@@ -42,8 +42,8 @@
                             }
 
                             <ul class="recursos">
-                                <li>{{ item.plano.limiteTransacoes | number }} transações</li>
-                                <li>{{ item.plano.limiteMetas | number }} metas</li>
+                                <li>{{ item.plano.limiteTransacoes | number }} {{ item.plano.limiteTransacoes === 1 ? 'transação' : 'transações' }}</li>
+                                <li>{{ item.plano.limiteMetas | number }} {{ item.plano.limiteMetas === 1 ? 'meta' : 'metas' }}</li>
                                 @for (modulo of modulos(item.plano); track modulo) {
                                     <li>Módulo {{ modulo }}</li>
                                 }

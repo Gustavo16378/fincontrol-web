@@ -186,8 +186,8 @@
             <span class="label-caps">Seu pedido</span>
             <h2 class="resumo-plano">{{ plano.nome }}</h2>
             <ul class="recursos">
-                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteTransacoes | number }} transações por mês</li>
-                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteMetas | number }} metas por mês</li>
+                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteTransacoes | number }} {{ plano.limiteTransacoes === 1 ? 'transação' : 'transações' }} por mês</li>
+                <li><mat-icon aria-hidden="true">check</mat-icon> {{ plano.limiteMetas | number }} {{ plano.limiteMetas === 1 ? 'meta' : 'metas' }} por mês</li>
                 @for (m of modulos; track m) {
                     <li><mat-icon aria-hidden="true">check</mat-icon> Módulo {{ m }}</li>
                 }
